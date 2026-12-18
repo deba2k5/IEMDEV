@@ -34,7 +34,7 @@ html,body{background:#000}
 .pill svg{width:34px;height:34px}
 .pill .sep{width:5px;height:34px;background:rgba(10,26,68,.2)}
 .soon{left:60px;bottom:150px;font-family:Silkscreen;font-size:20px;letter-spacing:.2em;color:var(--a);display:flex;align-items:center;gap:12px}
-.partners{z-index:4;display:none;flex-direction:column;align-items:flex-start;gap:10px}
+.partners{z-index:4;display:none;flex-wrap:wrap;align-items:flex-start;gap:10px;max-width:880px}
 .partner{display:flex;align-items:center;gap:16px;padding:11px 22px 11px 18px;background:var(--snow);color:var(--ink);clip-path:var(--step);box-shadow:0 0 0 4px var(--night)}
 .partner small{font-family:Silkscreen;font-size:16px;letter-spacing:.16em;opacity:.6;padding-right:18px;border-right:3px solid rgba(10,26,68,.18)}
 .partner img{width:44px;height:44px}.partner img.wm{width:auto;height:48px}
@@ -86,6 +86,7 @@ if (!variantB) {           // art on top, title below
   Object.assign($('sticker').style, { right: '36px', top: '160px' });
   Object.assign(glyph.style, { right: '-30px', top: '700px', fontSize: '520px' });
   Object.assign($('partner').style, { left: '84px', top: '214px' });
+  if (PTS.length > 2) Object.assign($('sticker').style, { top: '640px', right: '30px' });
 } else {                   // title on top, art below
   copy.style.top = '200px';
   Object.assign($('sticker').style, { right: '36px', top: '560px' });

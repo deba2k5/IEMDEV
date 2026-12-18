@@ -6,6 +6,7 @@ window.IEMDEV_EVENTS = [
     partners: [
       { name: 'MLH', role: 'Powered by', logo: 'assets/partners/mlh.svg', url: 'https://mlh.io', wordmark: true },
       { name: 'Studio1', role: 'Hackathon partner', logo: 'assets/partners/studio1.svg', url: 'https://www.studio1hq.com' },
+      { name: 'Gemini', role: 'AI partner', logo: 'assets/partners/gemini.png', url: 'https://gemini.google.com', wordmark: true },
     ],
     short: 'Eight hours to take an idea from a blank repo to a demo people can click.',
     long: [
