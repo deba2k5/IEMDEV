@@ -220,6 +220,20 @@
     g.globalAlpha = 1;
   };
 
+  // full-bleed icy backdrop for posters: aurora sky, ice peaks, pines, snow field (ground from canvas.dataset.ground)
+  S['ice'] = (g, W, H, t, A) => {
+    const ga = +(g.canvas.dataset.ground || .88), gy = Math.round(H * ga);
+    g.drawImage(background(W, H, +(g.canvas.dataset.seed || 5), ga), 0, 0);
+    for (let b = 0; b < 3; b++) for (let x = 0; x < W; x++) {
+      const yc = H * .07 + b * 8 + Math.sin(x * .04 + t * .9 + b * 1.7) * 7 + Math.sin(x * .012 - t * .4) * 5;
+      for (let k = 0; k < 14; k++) { if (k > 3 && (x + k + b) % 2) continue; g.globalAlpha = (1 - k / 14) * .42; R(g, x, yc + k, 1, 1, b === 1 ? P.ice : A); }
+    }
+    g.globalAlpha = 1;
+    const r = rng(31);
+    [[.04, 22], [.1, 15, 1], [.92, 24], [.98, 16, 1]].forEach(([fx, h, l]) => pine(g, Math.round(W * fx), gy + 1, h, !!l));
+    for (let i = 0; i < W * (H - gy) / 260; i++) R(g, Math.floor(r() * W), gy + 4 + Math.floor(r() * (H - gy - 4)), 1, 1, '#b9d0f2');
+  };
+
   function draw(slug, canvas, t, accent) {
     const W = canvas.width, H = canvas.height, g = canvas.getContext('2d'); g.imageSmoothingEnabled = false;
     const ev = (window.IEMDEV_EVENTS || []).find(e => e.slug === slug);
