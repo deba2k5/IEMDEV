@@ -34,6 +34,7 @@ window.IEMDEV_EVENTS = [
   {
     slug: 'agentic-ai-workshop', no: '04', name: 'Agentic AI Workshop', kind: 'Workshop', glyph: 'AI',
     tag: 'Hands-on workshop', accent: '#b69bff',
+    partners: [{ name: 'AIZenera', role: 'Workshop partner', logo: 'assets/partners/aizenera.png', url: 'https://aizenera.com' }],
     short: 'How AI agents plan, use tools and act on their own, and how to build one.',
     long: [
       'Chatbots answer. Agents act. The Agentic AI Workshop shows how an AI agent breaks a goal into steps, calls tools, checks what happened and tries again.',
