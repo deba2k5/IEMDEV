@@ -113,8 +113,9 @@ canvas.art{display:block;image-rendering:pixelated}
 <div id="p"></div>
 <script src="../assets/events-data.js"></script>
 <script src="../assets/art.js"></script>
+<script src="bg.js"></script>
 <script>
-const slug = new URLSearchParams(location.search).get('e') || 'nexverse';
+const Q = new URLSearchParams(location.search), slug = Q.get('e') || 'nexverse', BG_ONLY = Q.has('bg');
 const E = IEMDEV_EVENTS.find(e => e.slug === slug);
 const P = document.getElementById('p');
 P.style.setProperty('--a', E.accent);
@@ -136,7 +137,9 @@ const toDraw = [];
 function art(s, w, h, t, ds = {}) { const c = document.createElement('canvas'); c.className = 'art'; c.width = w; c.height = h; c.dataset.art = s; Object.assign(c.dataset, ds); c._t = t; toDraw.push(c); return c; }
 function fitName(n, max, start) { let s = start; n.style.fontSize = s + 'px'; while (n.scrollWidth > max && s > 50) { s -= 2; n.style.fontSize = s + 'px'; } }
 function scene(ground = .9, seed = 5) {
-  const b = add('<div class="abs bg"></div>'); b.appendChild(art('ice', 270, 338, 2.2, { ground, seed })).style.cssText = 'width:1080px;height:1352px';
+  const c = document.createElement('canvas'); c.className = 'art'; c.width = 270; c.height = 338; c.style.cssText = 'width:1080px;height:1352px';
+  add('<div class="abs bg"></div>').appendChild(c); POSTERBG.draw(slug, c);
+  if (BG_ONLY) throw 'bg-only';
   add(`<div class="abs top"><img class="dev" src="../assets/logo-iemdev.webp" alt=""><div class="pres"><img src="../assets/logo-iem.png" alt=""><i></i><img class="nex" src="../assets/logo-nex.png" alt=""><i></i><img src="../assets/logo-uem.png" alt=""></div></div>`);
 }
 const mascot = css => add('<img class="abs mascot" src="../assets/mascot.webp" alt="">', css);
@@ -228,7 +231,7 @@ L['treasure-hunt'] = () => {
   pts.slice(0, 6).forEach(([x, y], i) => add(`<div class="abs cp" style="left:${x - 34}px;top:${y - 34}px;z-index:3;${i === 0 ? 'background:var(--a);color:var(--ink)' : ''}">${i + 1}</div>`));
   add(`<div class="abs lbl" style="left:580px;top:1128px;font-size:19px;color:var(--ink);z-index:3">X MARKS IT</div>`);
   ice({ left: '56px', top: '840px' }, `<div class="ticket" style="padding:24px 30px"><div class="lbl">Clue 01 · decode me</div><div class="code">PHHW PH DW WKH LFH</div><div class="hint">HINT · CAESAR SAYS SHIFT 3</div></div>`);
-  add(`<div class="abs" style="left:56px;top:520px;z-index:3"><span class="hook" style="font-size:38px">Crack clues. Race campus. <em>Find it first.</em></span></div>`);
+  add(`<div class="abs" style="left:56px;top:520px;z-index:3"><span class="hook" style="font-size:38px">Crack clues. Race campus. <em style="color:#fff3e6;background:var(--ink);padding:0 10px">Find it first.</em></span></div>`);
   add(`<div class="abs foot" style="left:56px">${when(false, 'color:var(--ink);text-shadow:none')}</div>`);
   mascot({ right: '50px', bottom: '60px', height: '250px' });
 };
@@ -269,7 +272,7 @@ L['meme-a-thon'] = () => {
 };
 
 Promise.all([document.fonts.ready, IEMART.ready]).then(async () => {
-  await (L[slug] || L['nexverse'])();
+  try { await (L[slug] || L['nexverse'])(); } catch (e) { if (e !== 'bg-only') throw e; }
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   toDraw.forEach(c => IEMART.draw(c.dataset.art, c, c._t));
   window.posterReady = true;
