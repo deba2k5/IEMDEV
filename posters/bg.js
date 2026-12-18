@@ -192,6 +192,30 @@
     for (let x = 6; x < b.W; x += 14) { b.set(x, gy + 11, hex(A)); b.set(x + 1, gy + 11, hex(A)); glow(b, x, gy + 11, 6, 4, A, .4); }
   };
 
+  /* LANDSCAPE — panorama for the all-events poster: aurora through every event colour, moon, lake, peaks */
+  BG['landscape'] = (b) => {
+    const r = rng(99), gy = Math.round(b.H * .86), lk = Math.round(b.H * .7);
+    vgrad(b, 0, lk, ['#03081c', '#06112e', '#0a1d48', '#11306a', '#1a4486']);
+    stars(b, r, 900, lk * .8);
+    const acc = (window.IEMDEV_EVENTS || []).map(e => hex(e.accent)); if (!acc.length) acc.push(hex('#9cc6ff'));
+    for (let k = 0; k < 3; k++) for (let x = 0; x < b.W; x++) {
+      const f = x / b.W * (acc.length - 1), i = Math.floor(f), c = mix(acc[i], acc[Math.min(i + 1, acc.length - 1)], f - i), col = k === 1 ? mix(c, hex('#cfe3ff'), .45) : c;
+      const y0 = 14 + k * 8 + Math.sin(x * .03 + k * 1.9) * 9 + Math.sin(x * .009 + k) * 7, L = 44 * (.5 + .5 * Math.sin(x * .07 + k * 2.3));
+      for (let j = 0; j < L; j++) { if (j > 2 && (x + j + k) % 2) continue; b.set(x, y0 + j, col, (1 - j / L) * .5); }
+    }
+    const mx = b.W * .62, my = b.H * .12, mr = 13;
+    glow(b, mx, my, 60, 60, '#fff2c2', .28);
+    for (let y = -mr; y <= mr; y++) for (let x = -mr; x <= mr; x++) { const d = Math.hypot(x, y); if (d <= mr) b.set(mx + x, my + y, hex(d > mr - 1.5 ? '#fff6d8' : (Math.hypot(x + 4, y + 2) < 3 || Math.hypot(x - 4, y - 5) < 2.5) ? '#f1d98a' : '#fff1bd')); }
+    peaks(b, r, lk, 30, 78, [26, 34], '#2a5aa8', '#1d3f84', C.snow);
+    peaks(b, r, lk, 8, 30, [18, 24], '#173a7a', '#11306c', C.frost, [.8, 1.2]);
+    vgrad(b, lk, gy, ['#173168', '#10285a', '#0b1d46']);
+    for (let y = lk + 2; y < gy; y += 4) for (let x = 0; x < b.W; x++) if ((x + y * 3) % 11 < 5) b.set(x, y, hex('#2b4b8e'), .5);
+    for (let y = lk + 3; y < gy - 2; y += 3) { const w = 4 + r() * 9; for (let x = -w; x < w; x++) b.set(mx + x + (r() - .5) * 4, y, hex('#fff1bd'), .4); }
+    for (let k = 0; k < 6; k++) { let x = r() * b.W, y = lk + 4 + r() * (gy - lk - 8), dx = r() - .5; for (let i = 0; i < 40 + r() * 40; i++) { b.set(x, y, hex(C.frost), .6); x += 1 + (r() - .5); y += dx * .6 + (r() - .5); dx += (r() - .5) * .3; } }
+    [[.015, 30], [.045, 20], [.075, 13], [.93, 16], [.96, 24], [.99, 32]].forEach(([f, h]) => pine(b, Math.round(b.W * f), gy, h));
+    ground(b, r, gy);
+  };
+
   function draw(slug, canvas) {
     const W = canvas.width, H = canvas.height, g = canvas.getContext('2d');
     const ev = (window.IEMDEV_EVENTS || []).find(e => e.slug === slug);

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IEMDEV · all events · landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Silkscreen&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--night:#061233;--deep:#0b1f52;--ink:#0a1a44;--snow:#eef5ff;--frost:#cfe3ff;--ice:#9cc6ff;--beak:#ffc21a;
+  --step:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px));
+  --cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='14' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffffff' d='M0 8h4V5h6V3h8v2h4v3h6V4h4V2h8v2h4v4h4v6H0z'/%3E%3Cpath fill='%23cfe3ff' d='M0 12h48v2H0z'/%3E%3C/svg%3E");
+  --icicles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='26' shape-rendering='crispEdges'%3E%3Cpath fill='%23cfe3ff' d='M0 0h60v4H0zM4 4h6v6H4zm2 6h3v6H6zm1 6h1v4H7zM20 4h4v4h-4zm1 4h2v4h-2zM32 4h8v8h-8zm2 8h5v8h-5zm1 8h2v6h-2zM50 4h5v5h-5zm1 5h3v4h-3z'/%3E%3C/svg%3E")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#p{position:relative;width:1920px;height:1080px;overflow:hidden;font-variant-ligatures:none;background:var(--night);color:var(--snow);font-family:Inter,sans-serif}
+.abs{position:absolute}
+canvas{display:block;image-rendering:pixelated}
+.top{left:70px;right:70px;top:50px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.top .dev{height:100px;width:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.3))}
+.top .pres{display:flex;align-items:center;gap:22px}
+.top .pres img{height:56px;width:auto}.top .pres img.nex{height:66px}
+.top .pres i{width:7px;height:7px;background:var(--frost)}
+.top .pres .by{font-family:Sacramento,cursive;font-size:46px;color:var(--frost);margin-left:6px}
+.head{left:70px;top:205px;z-index:5}
+.eyebrow{font-family:Silkscreen;font-size:24px;letter-spacing:.22em;color:var(--ice);display:flex;align-items:center;gap:16px;text-transform:uppercase}
+.eyebrow b{width:60px;height:4px;background:currentColor}
+.h1{font-family:'Pixelify Sans';font-weight:700;font-size:112px;line-height:.92;margin-top:18px;text-shadow:0 8px 0 rgba(4,10,34,.55);white-space:nowrap}
+.h1 em{font-style:normal;color:var(--ice)}
+.meta{display:flex;align-items:center;gap:22px;margin-top:30px}
+.when{display:inline-flex;align-items:center;gap:22px;padding:18px 28px;background:var(--snow);color:var(--ink);clip-path:var(--step);font-family:'Pixelify Sans';font-weight:700;font-size:34px;white-space:nowrap;box-shadow:inset 0 -6px 0 var(--frost)}
+.when svg{width:32px;height:32px}.when .sep{width:4px;height:34px;background:rgba(10,26,68,.2)}
+.soon{font-family:Silkscreen;font-size:20px;letter-spacing:.2em;color:var(--frost);display:flex;align-items:center;gap:12px}
+.soon i{width:12px;height:12px;background:#7dffb0}
+.mascot{right:120px;top:150px;height:400px;z-index:5;filter:drop-shadow(0 10px 0 rgba(0,0,0,.3))}
+.bubble{right:440px;top:200px;z-index:6;padding:14px 22px;background:var(--snow);color:var(--ink);font-family:'Pixelify Sans';font-weight:700;font-size:30px;clip-path:var(--step);white-space:nowrap}
+.row{left:70px;right:70px;top:590px;display:grid;grid-template-columns:repeat(7,1fr);gap:20px;z-index:5}
+.iw{position:relative}
+.iw::before{content:"";position:absolute;left:10px;right:10px;top:-10px;height:14px;background:var(--cap) repeat-x;z-index:2}
+.iw::after{content:"";position:absolute;left:14px;right:14px;bottom:-24px;height:26px;background:var(--icicles) repeat-x;opacity:.9}
+.ice{clip-path:var(--step);background:linear-gradient(160deg,rgba(207,227,255,.3),rgba(156,198,255,.08) 55%,rgba(207,227,255,.18));padding:4px}
+.in{clip-path:var(--step);background:linear-gradient(160deg,rgba(11,31,82,.94),rgba(6,18,51,.96));position:relative;display:flex;flex-direction:column;height:330px}
+.in canvas{width:100%;aspect-ratio:16/10;border-bottom:4px solid var(--a)}
+.tx{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.tx .no{display:flex;justify-content:space-between;align-items:center;font-family:Silkscreen;font-size:18px;color:var(--a);letter-spacing:.08em}
+.tx .no span{font-size:13px;letter-spacing:.14em;color:var(--ink);background:var(--a);padding:3px 8px;text-transform:uppercase}
+.tx h3{font-family:'Pixelify Sans';font-weight:700;font-size:31px;line-height:1;margin-top:10px;color:var(--snow)}
+.tx p{margin-top:auto;font-family:Silkscreen;font-size:12px;letter-spacing:.1em;color:var(--frost);opacity:.75;text-transform:uppercase;line-height:1.5}
+.foot{left:70px;right:70px;bottom:44px;display:flex;justify-content:space-between;align-items:center;z-index:6;font-family:Silkscreen;font-size:19px;letter-spacing:.18em;color:var(--ink)}
+.foot b{font-family:'Pixelify Sans';font-size:26px;letter-spacing:0}
+</style>
+</head>
+<body>
+<div id="p"></div>
+<script src="../assets/events-data.js"></script>
+<script src="../assets/art.js"></script>
+<script src="bg.js"></script>
+<script>
+const BG_ONLY = new URLSearchParams(location.search).has('bg');
+const P = document.getElementById('p');
+const add = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); const n = t.content.firstChild; P.appendChild(n); return n; };
+const CAL = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zm0 5v7h10V6z"/></svg>';
+const PIN = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M6 1h4v1h2v1h1v2h1v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V5h1V3h1V2h2zm1 4v1H6v2h1v1h2V8h1V6H9V5z"/></svg>';
+
+Promise.all([document.fonts.ready, IEMART.ready]).then(async () => {
+  const bg = document.createElement('canvas'); bg.width = 480; bg.height = 270; bg.style.cssText = 'position:absolute;left:0;top:0;width:1920px;height:1080px';
+  P.appendChild(bg); POSTERBG.draw('landscape', bg);
+  if (!BG_ONLY) {
+    add(`<div class="abs top"><img class="dev" src="../assets/logo-iemdev.webp" alt=""><div class="pres"><img src="../assets/logo-iem.png" alt=""><i></i><img class="nex" src="../assets/logo-nex.png" alt=""><i></i><img src="../assets/logo-uem.png" alt=""><span class="by">presents</span></div></div>`);
+    add(`<div class="abs head"><div class="eyebrow"><b></b>NEX Tech Club · IEM × UEM</div><div class="h1">Two days. Seven events.<br><em>One frozen frontier.</em></div>
+      <div class="meta"><div class="when">${CAL}9–10 January<i class="sep"></i>${PIN}IEM Salt Lake, Kolkata</div><div class="soon"><i></i>Registration opens soon</div></div></div>`);
+    add(`<img class="abs mascot" src="../assets/mascot.webp" alt="">`);
+    add(`<div class="abs bubble">pick your fight ↓</div>`);
+    const row = add('<div class="abs row"></div>');
+    const arts = [];
+    IEMDEV_EVENTS.forEach(e => {
+      const n = document.createElement('div'); n.className = 'iw'; n.style.setProperty('--a', e.accent);
+      n.innerHTML = `<div class="ice"><div class="in"><canvas width="160" height="100"></canvas><div class="tx"><div class="no">${e.no}<span>${e.kind}</span></div><h3>${e.name}</h3><p>${e.tag}</p></div></div></div>`;
+      row.appendChild(n); arts.push([e.slug, n.querySelector('canvas')]);
+    });
+    add(`<div class="abs foot"><span>iemdev.vercel.app</span><span><b>#IEMDEV</b></span><span>Two days · Seven events · Kolkata</span></div>`);
+    await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+    arts.forEach(([s, c]) => IEMART.draw(s, c, 2.4));
+  }
+  window.posterReady = true;
+});
+</script>
+</body>
+</html>
