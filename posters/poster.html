@@ -5,109 +5,297 @@
 <title>IEMDEV poster</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Silkscreen&family=Sacramento&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-:root{--night:#061233;--ink:#0a1a44;--snow:#eef5ff;--frost:#cfe3ff;--a:#9cc6ff;
-  --step:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px))}
+:root{--night:#061233;--deep:#0b1f52;--ink:#0a1a44;--snow:#eef5ff;--frost:#cfe3ff;--ice:#9cc6ff;--beak:#ffc21a;--a:#9cc6ff;
+  --step:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px));
+  --step-s:polygon(0 6px,3px 6px,3px 3px,6px 3px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px))}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#000}
-#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--night);color:var(--snow);font-family:Inter,sans-serif}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;font-variant-ligatures:none;background:var(--night);color:var(--snow);font-family:Inter,sans-serif}
 .abs{position:absolute}
-.grid{inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px);background-size:60px 60px}
-.glow{inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%)}
-.top{left:60px;right:60px;top:50px;display:flex;justify-content:space-between;align-items:center}
-.top .dev{height:96px;width:auto}
-.top .pres{display:flex;align-items:center;gap:22px}
-.top .pres img{height:54px;width:auto}
-.top .pres img.nex{height:64px}
+.lbl{font-family:Silkscreen;letter-spacing:.18em;text-transform:uppercase}
+canvas.art{display:block;image-rendering:pixelated}
+.grid{inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:60px 60px}
+/* top bar */
+.top{left:56px;right:56px;top:46px;display:flex;justify-content:space-between;align-items:center;z-index:9}
+.top .dev{height:92px;width:auto;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.top .pres{display:flex;align-items:center;gap:20px}
+.top .pres img{height:52px;width:auto}.top .pres img.nex{height:62px}
 .top .pres i{width:6px;height:6px;background:var(--a)}
-.frame{left:60px;width:960px;clip-path:var(--step);background:var(--a);padding:8px}
-.frame canvas{display:block;width:100%;height:100%;image-rendering:pixelated;clip-path:var(--step)}
-.eyebrow{font-family:Silkscreen;font-size:24px;letter-spacing:.18em;color:var(--a);display:flex;align-items:center;gap:16px}
-.eyebrow b{width:60px;height:4px;background:currentColor;display:inline-block}
-.name{font-family:'Pixelify Sans';font-weight:700;line-height:.86;letter-spacing:-.01em;white-space:nowrap}
-.tag{font-family:'Pixelify Sans';font-weight:600;font-size:42px;color:var(--a)}
-.blurb{font-size:28px;line-height:1.45;color:rgba(238,245,255,.82);max-width:600px}
-.glyph{font-family:'Pixelify Sans';font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:4px color-mix(in srgb,var(--a) 22%,transparent);white-space:nowrap}
-.sticker{z-index:3;padding:16px 26px;background:var(--a);color:var(--ink);font-family:'Pixelify Sans';font-weight:700;font-size:34px;clip-path:var(--step);transform:rotate(-6deg);white-space:nowrap;box-shadow:0 0 0 4px var(--night)}
-.pill{left:60px;bottom:60px;display:flex;align-items:center;gap:26px;padding:22px 32px;background:var(--snow);color:var(--ink);clip-path:var(--step);font-family:'Pixelify Sans';font-weight:600;font-size:34px}
-.pill svg{width:34px;height:34px}
-.pill .sep{width:5px;height:34px;background:rgba(10,26,68,.2)}
-.soon{left:60px;bottom:150px;font-family:Silkscreen;font-size:20px;letter-spacing:.2em;color:var(--a);display:flex;align-items:center;gap:12px}
-.partners{z-index:4;display:none;flex-wrap:wrap;align-items:flex-start;gap:10px;max-width:880px}
-.partner{display:flex;align-items:center;gap:16px;padding:11px 22px 11px 18px;background:var(--snow);color:var(--ink);clip-path:var(--step);box-shadow:0 0 0 4px var(--night)}
-.partner small{font-family:Silkscreen;font-size:16px;letter-spacing:.16em;opacity:.6;padding-right:18px;border-right:3px solid rgba(10,26,68,.18)}
-.partner img{width:44px;height:44px}.partner img.wm{width:auto;height:48px}
-.partner b{font-family:'Pixelify Sans';font-weight:700;font-size:34px}
+.light .top .pres img{filter:brightness(0) saturate(100%) invert(9%) sepia(43%) saturate(3540%) hue-rotate(216deg) brightness(92%)}
+.light .top .pres i{background:var(--ink)}
+/* title bits */
+.eyebrow{font-family:Silkscreen;font-size:22px;letter-spacing:.2em;color:var(--a);display:flex;align-items:center;gap:14px;text-transform:uppercase}
+.eyebrow b{width:54px;height:4px;background:currentColor}
+.name{font-family:'Pixelify Sans';font-weight:700;line-height:.84;letter-spacing:-.01em;white-space:nowrap}
+.hook{font-family:'Pixelify Sans';font-weight:600;font-size:46px;line-height:1.08}
+.hook em{font-style:normal;color:var(--a)}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:11px 20px 11px 16px;background:var(--snow);color:var(--ink);clip-path:var(--step);white-space:nowrap}
+.chip small{font-family:Silkscreen;font-size:15px;letter-spacing:.16em;opacity:.6;padding-right:14px;border-right:3px solid rgba(10,26,68,.18);text-transform:uppercase}
+.chip img{width:40px;height:40px;border-radius:50%}.chip img.wm{width:auto;height:44px;border-radius:0}
+.chip b{font-family:'Pixelify Sans';font-weight:700;font-size:32px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+/* footer */
+.foot{bottom:52px;z-index:8}
+.when{display:inline-flex;align-items:center;gap:22px;padding:20px 28px;background:var(--snow);color:var(--ink);clip-path:var(--step);font-family:'Pixelify Sans';font-weight:700;font-size:34px;white-space:nowrap}
+.when svg{width:32px;height:32px}.when .sep{width:4px;height:34px;background:rgba(10,26,68,.2)}
+.light .when{background:var(--ink);color:var(--snow)}.light .when .sep{background:rgba(255,255,255,.25)}
+.soon{font-family:Silkscreen;font-size:19px;letter-spacing:.2em;color:var(--a);display:flex;align-items:center;gap:12px;margin-bottom:16px}
 .soon i{width:12px;height:12px;background:var(--a)}
-.mascot{right:30px;bottom:24px;height:380px;width:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
-.ground{left:0;right:0;bottom:0;height:40px;background:var(--snow)}
+.light .soon{color:var(--ink)}.light .soon i{background:var(--ink)}
+.mascot{z-index:7;width:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+.ground{left:0;right:0;bottom:0;height:34px;background:var(--snow);z-index:6}
 .ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,var(--snow) 0 24px,transparent 24px 36px,var(--snow) 36px 60px,transparent 60px 64px)}
+.sticker{z-index:8;padding:14px 24px;background:var(--a);color:var(--ink);font-family:'Pixelify Sans';font-weight:700;font-size:32px;clip-path:var(--step);white-space:nowrap;box-shadow:0 0 0 4px var(--night)}
+.term{background:#050b1e;border:3px solid color-mix(in srgb,var(--a) 45%,transparent);clip-path:var(--step);padding:20px 24px;font-family:Silkscreen;font-size:16px;line-height:1.85;color:var(--frost);letter-spacing:.04em}
+.term .p{color:var(--a)}.term .g{color:#7dffb0}
+
+/* NEXVERSE */
+.nx-art{left:0;top:0;width:1080px;height:660px}
+.nx-art canvas{width:1080px;height:660px}
+.nx-fade{left:0;right:0;top:420px;height:250px;background:linear-gradient(transparent,var(--night))}
+.nx-clock{left:56px;right:56px;top:640px;display:flex;gap:12px;align-items:center;z-index:4}
+.nx-clock .d{width:108px;height:148px;background:var(--deep);border:4px solid color-mix(in srgb,var(--a) 55%,transparent);clip-path:var(--step);display:grid;place-items:center;font-family:Silkscreen;font-size:100px;color:var(--a);position:relative}
+.nx-clock .d::after{content:"";position:absolute;left:0;right:0;top:50%;height:4px;background:var(--night)}
+.nx-clock .c{font-family:Silkscreen;font-size:76px;color:var(--a);opacity:.7}
+.nx-clock .cap{margin-left:16px;font-family:Silkscreen;font-size:19px;letter-spacing:.16em;line-height:1.75;color:var(--frost)}
+
+/* TRIVIA */
+.tv{background:var(--beak)!important;color:var(--ink)!important}
+.tv .grid{background-image:linear-gradient(rgba(10,26,68,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(10,26,68,.06) 2px,transparent 2px)}
+.tv .eyebrow{color:var(--ink)}
+.tv-burst{left:50%;top:640px;width:1800px;height:1800px;margin-left:-900px;margin-top:-900px;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.2) 0 7.5deg,transparent 7.5deg 15deg)}
+.qcard{left:56px;right:56px;top:430px;background:var(--ink);color:var(--snow);clip-path:var(--step);padding:34px 38px 38px;z-index:3}
+.qcard .qt{display:flex;justify-content:space-between;font-family:Silkscreen;font-size:20px;letter-spacing:.18em;color:var(--beak)}
+.qcard .bar{height:14px;background:rgba(255,255,255,.12);margin:18px 0 24px}.qcard .bar i{display:block;height:100%;width:62%;background:var(--beak)}
+.qcard .q{font-family:'Pixelify Sans';font-weight:700;font-size:58px;line-height:1.1}
+.qcard .q u{text-decoration-thickness:5px;text-underline-offset:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.opts div{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--snow);color:var(--ink);clip-path:var(--step);font-family:'Pixelify Sans';font-weight:600;font-size:27px;line-height:1.1}
+.opts div b{flex:none;width:44px;height:44px;display:grid;place-items:center;background:var(--ink);color:var(--beak);font-family:Silkscreen;font-size:22px;clip-path:var(--step-s)}
+.opts div.ok{background:#7dffb0}
+.qblock{width:124px;height:124px;background:var(--beak);border:6px solid var(--ink);box-shadow:inset -10px -10px 0 #d99a00,inset 10px 10px 0 #ffe17a,8px 8px 0 var(--ink);display:grid;place-items:center;font-family:'Pixelify Sans';font-weight:700;font-size:84px;color:var(--ink)}
+
+/* BLOCKCHAIN */
+.bc-blk{width:420px;background:var(--deep);border:4px solid var(--a);clip-path:var(--step);padding:20px 26px;font-family:Silkscreen;font-size:17px;letter-spacing:.05em;line-height:1.8;color:var(--frost);z-index:3}
+.bc-blk h4{font-family:'Pixelify Sans';font-size:40px;color:var(--snow);letter-spacing:0;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.bc-blk h4 span{font-family:Silkscreen;font-size:15px;color:var(--ink);background:var(--a);padding:4px 10px}
+.bc-blk.mining{border-style:dashed}.bc-blk.mining h4 span{background:var(--beak)}
+.bc-blk .k{color:var(--a)}
+.bc-link{width:16px;background:repeating-linear-gradient(var(--a) 0 12px,transparent 12px 20px);z-index:2}
+
+/* AGENTIC */
+.ag-core{clip-path:var(--step);border:6px solid var(--a);background:var(--deep);z-index:2}
+.ag-core canvas{width:100%;height:100%}
+.ag-node{z-index:3;padding:14px 24px;background:var(--snow);color:var(--ink);font-family:'Pixelify Sans';font-weight:700;font-size:34px;clip-path:var(--step);display:flex;align-items:center;gap:12px}
+.ag-node i{font-style:normal;font-family:Silkscreen;font-size:18px;background:var(--a);color:var(--ink);padding:2px 8px}
+.ag-node.on{background:var(--a)}.ag-node.on i{background:var(--ink);color:var(--a)}
+
+/* TREASURE */
+.th{background:#f3ead4!important;color:var(--ink)!important}
+.th .grid{background-image:linear-gradient(rgba(120,80,20,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(120,80,20,.08) 2px,transparent 2px)}
+.th .eyebrow{color:#b45200}
+.th-edge{inset:0;box-shadow:inset 0 0 0 18px #e2d3ad,inset 0 0 140px rgba(120,80,20,.28);z-index:1;pointer-events:none}
+.cp{width:68px;height:68px;display:grid;place-items:center;background:var(--ink);color:#f3ead4;font-family:Silkscreen;font-size:28px;clip-path:var(--step-s)}
+.ticket{background:var(--ink);color:#f3ead4;clip-path:var(--step);padding:24px 30px}
+.ticket .lbl{font-size:17px;color:#ff9a3c}
+.ticket .code{font-family:Silkscreen;font-size:38px;letter-spacing:.1em;margin:10px 0 8px;white-space:nowrap}
+.ticket .hint{font-family:Silkscreen;font-size:15px;letter-spacing:.12em;opacity:.6}
+
+/* PROMPT VERSE */
+.pv-bg{inset:0;background:linear-gradient(112deg,#24104a 0 50%,#3d0b22 50% 100%)}
+.pv-slash{left:50%;top:-100px;width:14px;height:1600px;background:var(--beak);transform:rotate(22deg);transform-origin:top;opacity:.9}
+.hud .who{font-family:Silkscreen;font-size:22px;letter-spacing:.16em;margin-bottom:10px}
+.hud .hp{width:420px;height:32px;border:4px solid var(--snow);padding:4px;background:rgba(0,0,0,.4);display:flex}
+.hud .hp i{display:block;height:100%}
+.bub{z-index:3;width:580px;padding:24px 28px;clip-path:var(--step);font-family:'Pixelify Sans';font-weight:600;font-size:33px;line-height:1.22;color:var(--ink)}
+.bub .lbl{display:block;font-size:16px;margin-bottom:10px;opacity:.65}
+.vs{z-index:4;font-family:'Pixelify Sans';font-weight:700;font-size:260px;line-height:.8;color:var(--beak);text-shadow:12px 12px 0 var(--ink)}
+.cursor{display:inline-block;width:16px;height:34px;background:var(--ink);vertical-align:-5px;margin-left:6px}
+
+/* MEME */
+.mm-glow{left:50%;top:760px;width:1300px;height:1000px;margin-left:-650px;margin-top:-500px;background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 38%,transparent),transparent)}
+.phone{background:#050b1e;border:10px solid var(--snow);clip-path:var(--step);z-index:3}
+.phone canvas{width:100%;height:100%}
+.phone .ui{position:absolute;inset:0;padding:26px 24px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.phone .rec{font-family:Silkscreen;font-size:17px;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+.phone .rec i{width:14px;height:14px;background:#ff3b5c}
+.phone .cap{font-family:'Pixelify Sans';font-weight:700;font-size:32px;line-height:1.15;text-shadow:3px 3px 0 #000;padding-right:70px}
+.phone .cap small{display:block;font-family:Silkscreen;font-size:14px;letter-spacing:.12em;margin-top:10px;opacity:.9;text-shadow:none}
+.side{position:absolute;right:14px;bottom:170px;display:flex;flex-direction:column;gap:20px;align-items:center;font-family:Silkscreen;font-size:14px;color:#fff}
+.side span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.side svg{width:42px;height:42px}
+.float{z-index:5;padding:12px 18px;background:var(--snow);color:var(--ink);font-family:'Pixelify Sans';font-weight:700;font-size:30px;clip-path:var(--step);white-space:nowrap}
 </style>
 </head>
 <body>
-<div id="p">
-  <div class="abs grid"></div><div class="abs glow"></div>
-  <div class="abs glyph" id="glyph"></div>
-  <div class="abs top"><img class="dev" src="../assets/logo-iemdev.webp" alt=""><div class="pres"><img src="../assets/logo-iem.png" alt=""><i></i><img class="nex" src="../assets/logo-nex.png" alt=""><i></i><img src="../assets/logo-uem.png" alt=""></div></div>
-  <div class="abs frame" id="frame"><canvas id="art"></canvas></div>
-  <div class="abs sticker" id="sticker"></div>
-  <div class="abs partners" id="partner"></div>
-  <div class="abs" id="copy">
-    <div class="eyebrow" id="eyebrow"></div>
-    <div class="name" id="name"></div>
-    <div class="tag" id="tag"></div>
-    <div class="blurb" id="blurb"></div>
-  </div>
-  <div class="abs ground"></div>
-  <div class="abs soon"><i></i>REGISTRATION OPENS SOON</div>
-  <div class="abs pill"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zm0 5v7h10V6z"/></svg>9–10 January<i class="sep"></i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6 1h4v1h2v1h1v2h1v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V5h1V3h1V2h2zm1 4v1H6v2h1v1h2V8h1V6H9V5z"/></svg>IEM Salt Lake</div>
-  <img class="abs mascot" src="../assets/mascot.webp" alt="">
-</div>
+<div id="p"></div>
 <script src="../assets/events-data.js"></script>
 <script src="../assets/art.js"></script>
 <script>
 const slug = new URLSearchParams(location.search).get('e') || 'nexverse';
 const E = IEMDEV_EVENTS.find(e => e.slug === slug);
-document.getElementById('p').style.setProperty('--a', E.accent);
-const $ = id => document.getElementById(id);
-$('eyebrow').innerHTML = `<b></b>EVENT ${E.no} / 07 · ${E.kind.toUpperCase()}`;
-$('name').textContent = E.name; $('tag').textContent = E.tag; $('blurb').textContent = E.short; $('glyph').textContent = E.glyph;
-const variantB = ['tech-trivia', 'agentic-ai-workshop', 'prompt-verse'].includes(slug);
-const STICK = { 'nexverse':'MLH Powered · 8H', 'tech-trivia':'Buzz in!', 'blockchain-workshop':'#SHA-256', 'agentic-ai-workshop':'Plan · Act · Observe', 'treasure-hunt':'X marks the spot', 'prompt-verse':'1 v 1', 'meme-a-thon':'● REC' };
-$('sticker').textContent = STICK[slug];
-const PTS = E.partners || [];
-if (PTS.length) { $('partner').innerHTML = PTS.map(PT => `<div class="partner"><small>${PT.role.toUpperCase()}</small>${PT.wordmark ? `<img class="wm" src="../${PT.logo}" alt="">` : `<img src="../${PT.logo}" alt=""><b>${PT.name}</b>`}</div>`).join(''); $('partner').style.display = 'flex'; }
-const frame = $('frame'), copy = $('copy'), glyph = $('glyph');
-copy.style.left = '60px'; copy.style.right = '60px';
-if (!variantB) {           // art on top, title below
-  Object.assign(frame.style, { top: '190px', height: '520px' });
-  copy.style.top = '745px';
-  Object.assign($('sticker').style, { right: '36px', top: '160px' });
-  Object.assign(glyph.style, { right: '-30px', top: '700px', fontSize: '520px' });
-  Object.assign($('partner').style, { left: '84px', top: '214px' });
-  if (PTS.length > 2) Object.assign($('sticker').style, { top: '640px', right: '30px' });
-} else {                   // title on top, art below
-  copy.style.top = '200px';
-  Object.assign($('sticker').style, { right: '36px', top: '560px' });
-  Object.assign(frame.style, { top: '590px', height: '470px' });
-  Object.assign(glyph.style, { left: '-20px', top: '170px', fontSize: '480px' });
-  Object.assign($('partner').style, { left: '60px', top: '450px' });
+const P = document.getElementById('p');
+P.style.setProperty('--a', E.accent);
+const CAL = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zm0 5v7h10V6z"/></svg>';
+const PIN = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M6 1h4v1h2v1h1v2h1v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V5h1V3h1V2h2zm1 4v1H6v2h1v1h2V8h1V6H9V5z"/></svg>';
+const HEART = '<svg viewBox="0 0 7 6" shape-rendering="crispEdges" fill="#ff3b5c"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
+const BUB = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" fill="#fff"><path d="M1 0h6v1h1v4H7v1H3v1H2v1H1V6H0V1h1z"/></svg>';
+const SHARE = '<svg viewBox="0 0 8 8" shape-rendering="crispEdges" fill="#fff"><path d="M0 4h1V3h1V2h2V0h1v1h1v1h1v1h1v1H7v1H6v1H5v1H4V5H2v1H1v2H0z"/></svg>';
+
+const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const add = (html, css) => { const n = el(html); if (css) Object.assign(n.style, css); P.appendChild(n); return n; };
+const chip = pt => `<div class="chip"><small>${pt.role}</small>${pt.wordmark ? `<img class="wm" src="../${pt.logo}" alt="">` : `<img src="../${pt.logo}" alt=""><b>${pt.name}</b>`}</div>`;
+const chips = () => `<div class="chips">${(E.partners || []).map(chip).join('')}</div>`;
+const eyebrow = () => `<div class="eyebrow"><b></b>Event ${E.no} / 07 · ${E.kind}</div>`;
+const when = (right) => `<div style="${right ? 'text-align:right' : ''}"><div class="soon" style="${right ? 'justify-content:flex-end' : ''}"><i></i>Registration opens soon</div><div class="when">${CAL}9–10 January<i class="sep"></i>${PIN}IEM Salt Lake</div></div>`;
+const toDraw = [];
+function art(s, w, h, t) { const c = document.createElement('canvas'); c.className = 'art'; c.width = w; c.height = h; c.dataset.art = s; c._t = t; toDraw.push(c); return c; }
+function fitName(n, max, start) { let s = start; n.style.fontSize = s + 'px'; while (n.scrollWidth > max && s > 50) { s -= 2; n.style.fontSize = s + 'px'; } }
+function chrome({ light = false, ground = true } = {}) {
+  if (light) P.classList.add('light');
+  add('<div class="abs grid"></div>');
+  add(`<div class="abs top"><img class="dev" src="../assets/logo-iemdev.webp" alt=""><div class="pres"><img src="../assets/logo-iem.png" alt=""><i></i><img class="nex" src="../assets/logo-nex.png" alt=""><i></i><img src="../assets/logo-uem.png" alt=""></div></div>`);
+  if (ground) add('<div class="abs ground"></div>');
 }
-const c = $('art'); c.width = 320; c.height = variantB ? 155 : 172; c.dataset.art = slug;
-function fit() {
-  const n = $('name'); let s = 190; n.style.fontSize = s + 'px';
-  while (n.scrollWidth > 960 && s > 60) { s -= 4; n.style.fontSize = s + 'px'; }
-  $('eyebrow').style.marginBottom = '20px'; $('tag').style.marginTop = '22px'; $('blurb').style.marginTop = '16px';
-  if (variantB) $('blurb').style.display = 'none';
-}
-Promise.all([document.fonts.ready, IEMART.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
-  fit();
-  if (variantB && PTS.length) {   // sit just under the tagline, whatever the title height
-    const pr = $('p').getBoundingClientRect(), tb = $('tag').getBoundingClientRect().bottom - pr.top;
-    $('partner').style.top = Math.round(tb + 26) + 'px';
+const mascot = (css) => add('<img class="abs mascot" src="../assets/mascot.webp" alt="">', css);
+
+const L = {};
+
+/* 01 — the clock */
+L['nexverse'] = () => {
+  const a = add('<div class="abs nx-art"></div>'); a.appendChild(art('nexverse', 320, 196, 2.6));
+  add('<div class="abs nx-fade"></div>');
+  chrome();
+  add(`<div class="abs" style="left:56px;top:190px;z-index:5;transform:scale(.84);transform-origin:left top"><div style="display:flex;gap:12px">${(E.partners || []).map(chip).join('')}</div></div>`);
+  add(`<div class="abs sticker" style="right:56px;top:560px;transform:rotate(4deg)">MLH Powered</div>`);
+  add(`<div class="abs nx-clock"><div class="d">0</div><div class="d">8</div><span class="c">:</span><div class="d">0</div><div class="d">0</div><span class="c">:</span><div class="d">0</div><div class="d">0</div><div class="cap">HOURS<br>TO SHIP<br>IT ALL</div></div>`);
+  add(`<div class="abs" style="left:56px;top:836px">${eyebrow()}</div>`);
+  const n = add(`<div class="abs name" style="left:48px;top:878px">NEXVERSE</div>`); fitName(n, 984, 220);
+  add(`<div class="abs hook" style="left:56px;top:1062px;font-size:38px">Blank repo at kickoff. <em>Live demo by sundown.</em></div>`);
+  add(`<div class="abs foot" style="left:56px">${when()}</div>`);
+  mascot({ right: '28px', bottom: '22px', height: '300px' });
+};
+
+/* 02 — the game show */
+L['tech-trivia'] = () => {
+  P.classList.add('tv');
+  add('<div class="abs tv-burst"></div>');
+  chrome({ light: true });
+  add(`<div class="abs" style="left:56px;top:196px">${eyebrow()}</div>`);
+  const n = add(`<div class="abs name" style="left:48px;top:240px;color:var(--ink)">Tech Trivia</div>`); fitName(n, 720, 150);
+  add(`<div class="abs qblock" style="right:64px;top:190px;transform:rotate(8deg)">?</div>`);
+  add(`<div class="abs qblock" style="right:150px;top:318px;transform:rotate(-7deg) scale(.6)">?</div>`);
+  add(`<div class="abs qcard"><div class="qt"><span>Round 1 · Q07</span><span>00:12</span></div><div class="bar"><i></i></div>
+    <div class="q">What does <u>HTTP</u> stand for?</div>
+    <div class="opts"><div class="ok"><b>A</b>HyperText Transfer Protocol</div><div><b>B</b>High Tech Text Process</div><div><b>C</b>Home Tool Transfer Plan</div><div><b>D</b>Hyper Tool Type Port</div></div></div>`);
+  add(`<div class="abs hook" style="left:56px;top:1000px;color:var(--ink);font-size:56px">Think fast. <span style="background:var(--ink);color:var(--beak);padding:0 12px">Buzz faster.</span></div>`);
+  add(`<div class="abs" style="right:56px;top:1080px">${chips()}</div>`);
+  add(`<div class="abs foot" style="right:56px">${when(true)}</div>`);
+  mascot({ left: '-14px', bottom: '22px', height: '250px', transform: 'scaleX(-1)' });
+};
+
+/* 03 — the chain */
+L['blockchain-workshop'] = async () => {
+  chrome();
+  add(`<div class="abs" style="left:56px;top:196px">${eyebrow()}</div>`);
+  add(`<div class="abs name" style="left:48px;top:240px;line-height:.9;font-size:112px">Block-<br>chain<br><span style="color:var(--a)">Workshop</span></div>`);
+  add(`<div class="abs hook" style="left:56px;top:640px;width:440px;font-size:42px">Change one block.<br><em>Break every link.</em></div>`);
+  const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const data = ['genesis', 'alice → bob : 5', 'bob → you : 2', 'you → IEMDEV'];
+  const Y = [196, 432, 668, 904]; let prev = '0000000000';
+  for (let i = 0; i < 4; i++) {
+    const h = (await sha(i + prev + data[i])).slice(0, 10);
+    add(`<div class="abs bc-blk ${i === 3 ? 'mining' : ''}" style="right:56px;top:${Y[i]}px"><h4>Block #${i}<span>${i === 3 ? 'MINING…' : 'VALID ✓'}</span></h4><div><span class="k">DATA </span>${data[i]}</div><div><span class="k">PREV </span>0x${prev}</div><div><span class="k">HASH </span>0x${h}</div></div>`);
+    if (i < 3) add(`<div class="abs bc-link" style="right:${56 + 202}px;top:${Y[i] + 196}px;height:40px"></div>`);
+    prev = h;
   }
-  IEMART.draw(slug, c, 2.4); window.posterReady = true;
+  const [h1, h2] = [(await sha('hello')).slice(0, 16), (await sha('hello!')).slice(0, 16)];
+  add(`<div class="abs" style="left:56px;top:800px;width:440px"><div class="term"><span class="p">$</span> sha256("hello")<br>${h1}…<br><span class="p">$</span> sha256("hello!")<br><span class="g">${h2}…</span><br><span class="p">#</span> one char, whole new hash</div></div>`);
+  add(`<div class="abs foot" style="left:56px">${when()}</div>`);
+  mascot({ right: '24px', bottom: '22px', height: '230px' });
+};
+
+/* 04 — the loop */
+L['agentic-ai-workshop'] = () => {
+  chrome();
+  add(`<div class="abs" style="left:0;right:0;top:192px;display:flex;justify-content:center">${eyebrow()}</div>`);
+  add(`<div class="abs name" style="left:0;right:0;top:234px;text-align:center;font-size:150px">Agentic AI</div>`);
+  add(`<div class="abs" style="left:0;right:0;top:376px;text-align:center"><span class="hook" style="font-size:44px">Build an AI that <em>does the work.</em></span></div>`);
+  const cx = 540, cy = 740, r = 250;
+  add(`<svg class="abs" style="left:0;top:0;z-index:1" width="1080" height="1350"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${E.accent}" stroke-opacity=".6" stroke-width="6" stroke-dasharray="16 14"/>
+    ${[45, 135, 225, 315].map(d => { const a = d * Math.PI / 180, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a); return `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" fill="${E.accent}" transform="rotate(45 ${x} ${y})"/>`; }).join('')}</svg>`);
+  const core = add(`<div class="abs ag-core" style="left:${cx - 150}px;top:${cy - 150}px;width:300px;height:300px"></div>`);
+  core.appendChild(art('agentic-ai-workshop', 110, 110, 3.1));
+  [['PLAN', 0, -1, '01'], ['ACT', 1, 0, '02'], ['OBSERVE', 0, 1, '03'], ['REFLECT', -1, 0, '04']].forEach(([t, dx, dy, k], i) => {
+    const n = add(`<div class="abs ag-node ${i === 1 ? 'on' : ''}"><i>${k}</i>${t}</div>`);
+    n.style.left = Math.max(40, Math.min(1040 - n.offsetWidth, cx + dx * r - n.offsetWidth / 2)) + 'px'; n.style.top = (cy + dy * r - n.offsetHeight / 2) + 'px';
+  });
+  add(`<div class="abs" style="left:56px;top:1036px;width:520px"><div class="term"><span class="p">goal</span> ▸ book a lab for demo day<br><span class="p">act&nbsp;</span> ▸ calendar.check() → mail.send()<br><span class="g">done</span> ▸ Lab 3 · 2 PM · confirmed ✓</div></div>`);
+  add(`<div class="abs" style="right:56px;top:1058px">${chips()}</div>`);
+  add(`<div class="abs foot" style="left:56px">${when()}</div>`);
+  mascot({ right: '26px', bottom: '22px', height: '210px' });
+};
+
+/* 05 — the map */
+L['treasure-hunt'] = () => {
+  P.classList.add('th');
+  chrome({ light: true, ground: false });
+  add('<div class="abs th-edge"></div>');
+  add(`<div class="abs" style="left:56px;top:196px">${eyebrow()}</div>`);
+  add(`<div class="abs name" style="left:48px;top:240px;color:var(--ink);line-height:.88;font-size:168px">Treasure<br><span style="color:#d35f00">Hunt</span></div>`);
+  add(`<svg class="abs" style="right:66px;top:206px" width="180" height="180" viewBox="0 0 19 19" shape-rendering="crispEdges"><path fill="#0a1a44" d="M7 0h5v1h2v1h1v1h1v1h1v2h1v1h1v5h-1v2h-1v1h-1v1h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-1H2v-1H1v-2H0V7h1V5h1V4h1V3h1V2h1V1h2z"/><path fill="#f3ead4" d="M7 2h5v1h2v1h1v1h1v2h1v5h-1v2h-1v1h-1v1h-2v1H7v-1H5v-1H4v-1H3v-2H2V7h1V5h1V4h1V3h2z"/><path fill="#d35f00" d="M9 3h1v6H9zM8 5h3v1H8z"/><path fill="#0a1a44" d="M9 10h1v6H9z"/></svg>`);
+  const pts = [[110, 640], [320, 590], [470, 720], [700, 610], [900, 720], [760, 880], [660, 1040]];
+  add(`<svg class="abs" style="left:0;top:0;z-index:2" width="1080" height="1350"><path d="M${pts.map(p => p.join(' ')).join(' L ')}" fill="none" stroke="#0a1a44" stroke-width="9" stroke-dasharray="5 22"/>
+    <g transform="translate(660 1040)" stroke="#d35f00" stroke-width="24"><line x1="-48" y1="-48" x2="48" y2="48"/><line x1="48" y1="-48" x2="-48" y2="48"/></g></svg>`);
+  pts.slice(0, 6).forEach(([x, y], i) => add(`<div class="abs cp" style="left:${x - 34}px;top:${y - 34}px;z-index:3;${i === 0 ? 'background:#d35f00' : ''}">${i + 1}</div>`));
+  add(`<div class="abs lbl" style="left:600px;top:1110px;font-size:19px;color:#d35f00;z-index:3">X MARKS IT</div>`);
+  add(`<div class="abs ticket" style="left:56px;top:800px;z-index:4;transform:rotate(-2deg)"><div class="lbl">Clue 01 · decode me</div><div class="code">PHHW PH DW WKH LFH</div><div class="hint">HINT · CAESAR SAYS SHIFT 3</div></div>`);
+  add(`<div class="abs hook" style="left:56px;top:990px;font-size:42px">Crack clues. Race campus.<br><span style="color:#d35f00">Find it first.</span></div>`);
+  add(`<div class="abs foot" style="left:56px">${when()}</div>`);
+  mascot({ right: '40px', bottom: '40px', height: '250px', zIndex: 3 });
+};
+
+/* 06 — versus */
+L['prompt-verse'] = () => {
+  add('<div class="abs pv-bg"></div>'); add('<div class="abs pv-slash"></div>');
+  chrome();
+  add(`<div class="abs" style="left:56px;top:196px">${eyebrow()}</div>`);
+  const n = add(`<div class="abs name" style="left:48px;top:240px">Prompt Verse</div>`); fitName(n, 984, 170);
+  add(`<div class="abs hook" style="left:56px;top:392px">Two prompts enter. <em>One wins.</em></div>`);
+  add(`<div class="abs hud" style="left:56px;top:490px"><div class="who" style="color:#b69bff">P1 · ROUND 1</div><div class="hp"><i style="width:84%;background:#b69bff"></i></div></div>`);
+  add(`<div class="abs hud" style="right:56px;top:490px;text-align:right"><div class="who" style="color:#ff5a6e">P2 · ROUND 1</div><div class="hp" style="justify-content:flex-end"><i style="width:61%;background:#ff5a6e"></i></div></div>`);
+  add(`<div class="abs bub" style="left:56px;top:612px;background:#dcd0ff"><span class="lbl">P1 · PROMPT</span>Act as a penguin tour guide. Sell IEM in three lines.</div>`);
+  add(`<div class="abs vs" style="left:150px;top:800px;transform:rotate(-8deg);font-size:230px">VS</div>`);
+  add(`<div class="abs bub" style="right:56px;top:810px;background:#ffc6cd"><span class="lbl">P2 · PROMPT</span>Pitch IEM as a movie trailer. Make it epic.<span class="cursor"></span></div>`);
+  add(`<div class="abs foot" style="left:56px">${when()}</div>`);
+  mascot({ right: '26px', bottom: '22px', height: '230px' });
+};
+
+/* 07 — the reel */
+L['meme-a-thon'] = () => {
+  add('<div class="abs mm-glow"></div>');
+  chrome();
+  add(`<div class="abs" style="left:56px;top:196px">${eyebrow()}</div>`);
+  const n = add(`<div class="abs name" style="left:48px;top:240px">Meme-A-Thon</div>`); fitName(n, 984, 160);
+  const ph = add('<div class="abs phone" style="left:330px;top:400px;width:420px;height:740px"></div>');
+  ph.appendChild(art('reel', 84, 148, 2.2));
+  ph.appendChild(el(`<div class="ui"><div class="rec"><i></i>REC · 00:15</div><div class="cap">POV: you found the coolest fest in Kolkata<small>@iemdev · #memeathon</small></div></div>`));
+  ph.appendChild(el(`<div class="side"><span>${HEART}12.4k</span><span>${BUB}986</span><span>${SHARE}2.1k</span></div>`));
+  add(`<div class="abs float" style="left:60px;top:470px;transform:rotate(-7deg)">1 reel. 15 sec.</div>`);
+  add(`<div class="abs float" style="left:90px;top:640px;transform:rotate(5deg);background:var(--a)">#IEMDEV</div>`);
+  add(`<div class="abs float" style="right:56px;top:520px;transform:rotate(6deg)">funniest wins</div>`);
+  add(`<div class="abs hook" style="right:56px;top:740px;width:250px;font-size:46px;text-align:right">Make IEMDEV <em>go viral.</em></div>`);
+  add(`<div class="abs foot" style="right:56px">${when(true)}</div>`);
+  mascot({ left: '-10px', bottom: '22px', height: '280px', transform: 'scaleX(-1)' });
+};
+
+Promise.all([document.fonts.ready, IEMART.ready]).then(async () => {
+  await (L[slug] || L['nexverse'])();
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  toDraw.forEach(c => IEMART.draw(c.dataset.art, c, c._t));
+  window.posterReady = true;
 });
 </script>
 </body>
