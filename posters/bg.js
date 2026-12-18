@@ -307,6 +307,65 @@
     for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H, c = hex(C.white); b.set(x, y, c, .35 + r() * .5); if (r() < .15) b.set(x + 1, y, c, .4); }
   };
 
+
+  /* ICE ARC — v3 landscape: a giant faceted ice arch over a mirror lake, one glowing crystal per event */
+  BG['arc'] = (b) => {
+    const r = rng(303), W = b.W, H = b.H, hz = Math.round(H * .76), cx = W / 2;
+    const EV = window.IEMDEV_EVENTS || [], n = Math.max(1, EV.length);
+    vgrad(b, 0, hz, ['#010414', '#030a24', '#061738', '#0a2a52', '#0f4064', '#16566e']);
+    stars(b, r, 900, hz * .9);
+    // big pale moon behind the arch
+    const mx = cx, my = H * .36, mr = 34; glow(b, mx, my, 120, 100, '#bfe4ff', .22);
+    for (let y = -mr; y <= mr; y++) for (let x = -mr; x <= mr; x++) { const d = Math.hypot(x, y); if (d > mr) continue;
+      const cr = Math.hypot(x + 10, y + 6) < 7 || Math.hypot(x - 12, y - 10) < 5 || Math.hypot(x - 6, y + 14) < 4 || Math.hypot(x + 14, y - 14) < 3;
+      b.set(mx + x, my + y, hex(d > mr - 1.5 ? '#ffffff' : cr ? '#b9d6f2' : ((x + y) & 7) === 0 ? '#d6e9fb' : '#e8f4ff'), .92); }
+    // aurora curtain inside the arch, colour drifting through every event accent
+    const acc = EV.length ? EV.map(e => hex(e.accent)) : [hex(C.ice)];
+    for (let x = 0; x < W; x++) { const ef = Math.min(1, x / 90, (W - x) / 90), f = x / W * (acc.length - 1), i = Math.floor(f), c = mix(acc[i], acc[Math.min(i + 1, acc.length - 1)], f - i);
+      const top = 58 + Math.sin(x * .05) * 10 + Math.sin(x * .013) * 8, L = 70 * (.4 + .6 * Math.abs(Math.sin(x * .06 + 1)));
+      for (let j = 0; j < L; j++) { if (j > 2 && (x + j) % 2) continue; if (th(x, (top + j) | 0) > (1 - j / L) * 1.8) continue; b.set(x, top + j, c, (1 - j / L) * .45 * ef); } }
+    // distant glacier through the arch
+    peaks(b, r, hz, 18, 52, [20, 28], '#2a6a9a', '#1e5080', '#dff0ff', [.6, 1.1]);
+    peaks(b, r, hz, 4, 20, [14, 20], '#184a78', '#123c68', '#bcdcf4', [.8, 1.2]);
+    // crystals on the shore, one per event, tall at the edges and low in the middle
+    const crystal = (x, h, w, col) => { const c = hex(col), L = mix(c, hex('#ffffff'), .55), D = mix(c, hex('#061233'), .25);
+      glow(b, x, hz - h * .5, w * 4, h * .9, col, .35);
+      for (let y = 0; y < h; y++) { const tip = Math.min(1, y / (w * 1.6)), hw = Math.max(0, Math.round(w * tip));
+        for (let k = -hw; k <= hw; k++) b.set(x + k, hz - h + y, k === -hw || y === 0 ? hex('#ffffff') : k < 0 ? L : k === 0 ? mix(L, c, .5) : (y % 9 === 4 && k > 1) ? L : D); } };
+    for (let i = 0; i < n; i++) { const t = n === 1 ? .5 : i / (n - 1), x = Math.round(W * (.17 + .66 * t)), u = Math.abs(t - .5) * 2;
+      const A = EV[i] ? EV[i].accent : C.ice; crystal(x, Math.round(14 + 30 * u + (i % 2) * 4), 4 + Math.round(2 * u), A);
+      crystal(x - 7, Math.round(7 + 12 * u), 2, A); crystal(x + 8, Math.round(9 + 10 * u), 3, A); }
+    // the arch
+    const ay = hz + 2, oRx = 236, oRy = 196, iRx = 198, iRy = 160, seg = 22;
+    for (let y = 0; y < ay; y++) for (let x = 0; x < W; x++) { const dx = x - cx, dy = y - ay;
+      const dO = Math.hypot(dx / oRx, dy / oRy), dI = Math.hypot(dx / iRx, dy / iRy); if (dO >= 1 || dI < 1) continue;
+      const a = Math.atan2(-dy, dx), s = Math.floor(a / Math.PI * seg), rad = (1 - dO) / (1 - iRx / oRx);
+      const band = Math.floor(rad * 4 + ((s * 7) % 3) * .25);
+      let c = [hex('#e6f2ff'), hex('#b4d4f6'), hex('#7fb0e8'), hex('#5b8fd6'), hex('#3f72bf')][Math.min(4, band)];
+      if (s & 1) c = mix(c, hex('#1d4592'), .18);
+      const fr = a / Math.PI * seg - s; if (fr < .06) c = mix(c, hex('#ffffff'), .5);
+      if (dO > .985) c = hex('#ffffff'); else if (dI < 1.02) c = hex('#cfe3ff');
+      if (((x * 3 + y * 5) % 23 === 0) && rad > .3) c = mix(c, hex('#ffffff'), .6);
+      b.set(x, y, c); }
+    // snow cap on the crown + icicles from the inner edge
+    for (let x = 0; x < W; x++) { const dx = (x - cx) / oRx; if (Math.abs(dx) >= 1) continue; const yo = ay - oRy * Math.sqrt(1 - dx * dx);
+      if (Math.abs(dx) < .8) for (let j = -3; j < 2 + (x * 7 % 3); j++) b.set(x, yo + j, hex(j < 0 ? '#ffffff' : '#eef5ff'));
+      const di = (x - cx) / iRx; if (Math.abs(di) >= .92 || (x % 3) || r() < .35) continue; const yi = ay - iRy * Math.sqrt(1 - di * di), L = 3 + r() * (Math.abs(di) < .5 ? 16 : 9);
+      for (let j = 0; j < L; j++) { const w = j < L * .4 ? 1 : 0; for (let k = -w; k <= w; k++) b.set(x + k, yi + j, hex(k < 0 ? '#ffffff' : '#9cc6ff'), .9); } }
+    // mirror lake
+    for (let y = hz; y < H; y++) { const t = (y - hz) / (H - hz), sy = 2 * hz - y - 1, off = Math.round(Math.sin(y * .9) * (1 + t * 2));
+      for (let x = 0; x < W; x++) { const src = sy >= 0 ? b.get(Math.max(0, Math.min(W - 1, x + off)), sy) : hex('#061233');
+        b.set(x, y, mix(src, hex('#081a40'), .42 + t * .3)); } }
+    for (let y = hz + 2; y < H; y += 5) for (let x = 0; x < W; x++) if ((x * 5 + y * 3) % 17 < 6) b.set(x, y, hex('#9cc6ff'), .12);
+    for (let x = 0; x < W; x++) b.set(x, hz, hex('#cfe3ff'), .7);
+    for (let k = 0; k < 8; k++) { let x = r() * W, y = hz + 8 + r() * (H - hz - 14), dx = r() - .5; for (let i = 0; i < 30 + r() * 50; i++) { b.set(x, y, hex(C.frost), .45); x += 1 + (r() - .5); y += dx * .5 + (r() - .5) * .8; dx += (r() - .5) * .3; } }
+    // snow drifts + pines in the front corners
+    const drift = (x0, w, h) => { for (let y = 0; y < h; y++) for (let x = -w; x <= w; x++) if ((x / w) ** 2 + (y / h) ** 2 < 1) b.set(x0 + x, H - y, hex(y > h - 2 ? '#ffffff' : x < 0 ? '#eef5ff' : '#c9dcf8')); };
+    drift(10, 70, 26); drift(W - 10, 70, 26);
+    [[6, 50], [22, 34], [40, 22], [W - 6, 50], [W - 22, 34], [W - 40, 22]].forEach(([x, h]) => pine(b, x, H - 16, h));
+    for (let i = 0; i < 200; i++) b.set(r() * W, r() * H, hex('#ffffff'), .3 + r() * .5);
+  };
+
   function draw(slug, canvas) {
     const W = canvas.width, H = canvas.height, g = canvas.getContext('2d');
     const ev = (window.IEMDEV_EVENTS || []).find(e => e.slug === slug);
