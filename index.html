@@ -150,7 +150,8 @@ section{position:relative}
 .ev-nexverse .glyph{font-size:96px}
 .ev .evPartner{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px 8px 10px;background:var(--snow);color:var(--ink);clip-path:var(--step);align-self:flex-start;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ev .evPartner small{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding-right:10px;border-right:2px solid rgba(10,26,68,.15)}
-.ev .evPartner img{width:24px;height:24px;display:block}.ev .evPartner img.wm{width:auto;height:28px}
+.ev .evPartner img{width:24px;height:24px;display:block}.ev .evPartner img.round{border-radius:50%}
+.ev .qPartner{margin:0 0 14px}.ev .evPartner img.wm{width:auto;height:28px}
 .ev .evPartners{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ev .evPartners .evPartner{margin-top:0}
 .ev .evPartner b{font-family:'Pixelify Sans',monospace;font-size:18px;font-weight:700}
 .ev:hover .evPartner{transform:translateY(-2px) rotate(-1.5deg)}
@@ -659,6 +660,7 @@ function renderEvents(){
 function triviaCard(e){
   return `<div class="ev ev-tech-trivia rv" style="--a:${e.accent}" role="group" aria-label="${e.name}: try a warm-up question">
     <div class="qHead"><div><span class="num">${e.no}</span><h3>${e.name}</h3></div><span class="kind">${e.kind}</span></div>
+    ${(e.partners||[]).map(pt=>`<span class="evPartner qPartner"><small>${pt.role}</small><img class="round" src="${pt.logo}" alt="" width="24" height="24"><b>${pt.name}</b></span>`).join('')}
     <div class="qPanel">
       <div class="qTop lbl"><span id="qNo">Warm-up · Q1</span><span id="qScore">Score 0</span></div>
       <div class="qTimer" aria-hidden="true"><i id="qBar"></i></div>

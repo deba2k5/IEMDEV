@@ -102,7 +102,12 @@ function fit() {
   if (variantB) $('blurb').style.display = 'none';
 }
 Promise.all([document.fonts.ready, IEMART.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
-  fit(); IEMART.draw(slug, c, 2.4); window.posterReady = true;
+  fit();
+  if (variantB && PTS.length) {   // sit just under the tagline, whatever the title height
+    const pr = $('p').getBoundingClientRect(), tb = $('tag').getBoundingClientRect().bottom - pr.top;
+    $('partner').style.top = Math.round(tb + 26) + 'px';
+  }
+  IEMART.draw(slug, c, 2.4); window.posterReady = true;
 });
 </script>
 </body>

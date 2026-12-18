@@ -18,6 +18,7 @@ window.IEMDEV_EVENTS = [
   {
     slug: 'tech-trivia', no: '02', name: 'Tech Trivia', kind: 'Quiz', glyph: '?',
     tag: 'Tech quiz', accent: '#ffc21a',
+    partners: [{ name: 'IEM Quiz Club', role: 'Powered by', logo: 'assets/partners/iem-quiz-club.png' }],
     short: 'A fast-fire quiz on code, computers and the internet. Think fast, answer faster.',
     long: [
       'Tech Trivia is the quiz of IEMDEV: questions on programming, computer history, the internet and the tech you use every day.',

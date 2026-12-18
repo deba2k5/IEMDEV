@@ -78,11 +78,15 @@ for i, e in enumerate(EVENTS):
     light, mod = MODULES[e['slug']]
     reg = (f'<a class="btn accent" href="{e["link"]}" target="_blank" rel="noopener">Register {ARROW}</a>' if e.get('link')
            else '<span class="btn soon" aria-disabled="true"><i></i>Registration opens soon</span>')
-    partners = ''.join(
-        f'<a class="partner" href="{html.escape(pt["url"])}" target="_blank" rel="noopener" aria-label="{html.escape(pt["role"])}: {html.escape(pt["name"])}">'
-        f'<small>{html.escape(pt["role"])}</small><img class="{"wm" if pt.get("wordmark") else ""}" src="../{pt["logo"]}" alt="{html.escape(pt["name"]) if pt.get("wordmark") else ""}" height="30">'
-        + ('' if pt.get('wordmark') else f'<b>{html.escape(pt["name"])}</b>') + '</a>'
-        for pt in e.get('partners') or [])
+    def chip(pt):
+        n, r = html.escape(pt['name']), html.escape(pt['role'])
+        wm = bool(pt.get('wordmark'))
+        inner = (f'<small>{r}</small><img class="{"wm" if wm else ""}" src="../{pt["logo"]}" alt="{n if wm else ""}" height="30">'
+                 + ('' if wm else f'<b>{n}</b>'))
+        if pt.get('url'):
+            return f'<a class="partner" href="{html.escape(pt["url"])}" target="_blank" rel="noopener" aria-label="{r}: {n}">{inner}</a>'
+        return f'<div class="partner" role="img" aria-label="{r}: {n}">{inner}</div>'
+    partners = ''.join(chip(pt) for pt in e.get('partners') or [])
     partners = f'<div class="partners">{partners}</div>' if partners else ''
     others = [x for x in EVENTS if x['slug'] != e['slug']]
     page = TEMPLATE
