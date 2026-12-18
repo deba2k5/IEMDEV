@@ -49,7 +49,7 @@ nav.top.solid{background:rgba(6,18,51,.78);backdrop-filter:blur(14px);padding-bl
 .ehIn.right .partners{justify-content:flex-end}.ehIn.center .partners{justify-content:center}
 .partner{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 14px;background:var(--snow);color:var(--ink);text-decoration:none;clip-path:var(--step);transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:partnerIn .7s .9s both cubic-bezier(.2,.8,.2,1)}
 .partner small{font-family:var(--lbl,'Silkscreen'),monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.6;padding-right:12px;border-right:2px solid rgba(10,26,68,.15)}
-.partner img{width:30px;height:30px;display:block}
+.partner img{width:30px;height:30px;display:block}.partner img.wm{width:auto;height:34px}
 .partner b{font-family:var(--pix);font-size:22px;font-weight:700}
 .partner:hover{transform:translateY(-3px) rotate(-1deg)}.partner:hover img{animation:partnerSpin .6s steps(6)}
 @keyframes partnerIn{from{opacity:0;transform:translateY(14px) scale(.96)}}

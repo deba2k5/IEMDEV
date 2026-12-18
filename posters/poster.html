@@ -34,10 +34,11 @@ html,body{background:#000}
 .pill svg{width:34px;height:34px}
 .pill .sep{width:5px;height:34px;background:rgba(10,26,68,.2)}
 .soon{left:60px;bottom:150px;font-family:Silkscreen;font-size:20px;letter-spacing:.2em;color:var(--a);display:flex;align-items:center;gap:12px}
-.partner{z-index:4;display:none;align-items:center;gap:18px;padding:16px 26px 16px 20px;background:var(--snow);color:var(--ink);clip-path:var(--step);box-shadow:0 0 0 4px var(--night)}
+.partners{z-index:4;display:none;flex-direction:column;align-items:flex-start;gap:10px}
+.partner{display:flex;align-items:center;gap:16px;padding:11px 22px 11px 18px;background:var(--snow);color:var(--ink);clip-path:var(--step);box-shadow:0 0 0 4px var(--night)}
 .partner small{font-family:Silkscreen;font-size:16px;letter-spacing:.16em;opacity:.6;padding-right:18px;border-right:3px solid rgba(10,26,68,.18)}
-.partner img{width:52px;height:52px}
-.partner b{font-family:'Pixelify Sans';font-weight:700;font-size:40px}
+.partner img{width:44px;height:44px}.partner img.wm{width:auto;height:48px}
+.partner b{font-family:'Pixelify Sans';font-weight:700;font-size:34px}
 .soon i{width:12px;height:12px;background:var(--a)}
 .mascot{right:30px;bottom:24px;height:380px;width:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
 .ground{left:0;right:0;bottom:0;height:40px;background:var(--snow)}
@@ -51,7 +52,7 @@ html,body{background:#000}
   <div class="abs top"><img class="dev" src="../assets/logo-iemdev.webp" alt=""><div class="pres"><img src="../assets/logo-iem.png" alt=""><i></i><img class="nex" src="../assets/logo-nex.png" alt=""><i></i><img src="../assets/logo-uem.png" alt=""></div></div>
   <div class="abs frame" id="frame"><canvas id="art"></canvas></div>
   <div class="abs sticker" id="sticker"></div>
-  <div class="abs partner" id="partner"></div>
+  <div class="abs partners" id="partner"></div>
   <div class="abs" id="copy">
     <div class="eyebrow" id="eyebrow"></div>
     <div class="name" id="name"></div>
@@ -75,8 +76,8 @@ $('name').textContent = E.name; $('tag').textContent = E.tag; $('blurb').textCon
 const variantB = ['tech-trivia', 'agentic-ai-workshop', 'prompt-verse'].includes(slug);
 const STICK = { 'nexverse':'MLH Powered · 8H', 'tech-trivia':'Buzz in!', 'blockchain-workshop':'#SHA-256', 'agentic-ai-workshop':'Plan · Act · Observe', 'treasure-hunt':'X marks the spot', 'prompt-verse':'1 v 1', 'meme-a-thon':'● REC' };
 $('sticker').textContent = STICK[slug];
-const PT = (E.partners || [])[0];
-if (PT) { $('partner').innerHTML = `<small>${PT.role.toUpperCase()}</small><img src="../${PT.logo}" alt=""><b>${PT.name}</b>`; $('partner').style.display = 'flex'; }
+const PTS = E.partners || [];
+if (PTS.length) { $('partner').innerHTML = PTS.map(PT => `<div class="partner"><small>${PT.role.toUpperCase()}</small>${PT.wordmark ? `<img class="wm" src="../${PT.logo}" alt="">` : `<img src="../${PT.logo}" alt=""><b>${PT.name}</b>`}</div>`).join(''); $('partner').style.display = 'flex'; }
 const frame = $('frame'), copy = $('copy'), glyph = $('glyph');
 copy.style.left = '60px'; copy.style.right = '60px';
 if (!variantB) {           // art on top, title below

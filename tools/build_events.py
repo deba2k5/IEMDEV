@@ -80,7 +80,8 @@ for i, e in enumerate(EVENTS):
            else '<span class="btn soon" aria-disabled="true"><i></i>Registration opens soon</span>')
     partners = ''.join(
         f'<a class="partner" href="{html.escape(pt["url"])}" target="_blank" rel="noopener" aria-label="{html.escape(pt["role"])}: {html.escape(pt["name"])}">'
-        f'<small>{html.escape(pt["role"])}</small><img src="../{pt["logo"]}" alt="" width="34" height="34"><b>{html.escape(pt["name"])}</b></a>'
+        f'<small>{html.escape(pt["role"])}</small><img class="{"wm" if pt.get("wordmark") else ""}" src="../{pt["logo"]}" alt="{html.escape(pt["name"]) if pt.get("wordmark") else ""}" height="30">'
+        + ('' if pt.get('wordmark') else f'<b>{html.escape(pt["name"])}</b>') + '</a>'
         for pt in e.get('partners') or [])
     partners = f'<div class="partners">{partners}</div>' if partners else ''
     others = [x for x in EVENTS if x['slug'] != e['slug']]

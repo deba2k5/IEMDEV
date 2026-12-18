@@ -150,7 +150,8 @@ section{position:relative}
 .ev-nexverse .glyph{font-size:96px}
 .ev .evPartner{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px 8px 10px;background:var(--snow);color:var(--ink);clip-path:var(--step);align-self:flex-start;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ev .evPartner small{font-family:Silkscreen,monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;padding-right:10px;border-right:2px solid rgba(10,26,68,.15)}
-.ev .evPartner img{width:24px;height:24px;display:block}
+.ev .evPartner img{width:24px;height:24px;display:block}.ev .evPartner img.wm{width:auto;height:28px}
+.ev .evPartners{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ev .evPartners .evPartner{margin-top:0}
 .ev .evPartner b{font-family:'Pixelify Sans',monospace;font-size:18px;font-weight:700}
 .ev:hover .evPartner{transform:translateY(-2px) rotate(-1.5deg)}
 .ev-nexverse p{font-size:17px}
@@ -644,7 +645,7 @@ function renderEvents(){
         <div class="tag lbl">${e.tag}</div>
         <p>${e.short}</p>
         ${e.slug==='nexverse' ? `<div class="hours" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<i style="animation-delay:${i*0.7}s"></i>`).join('')}</div><div class="hoursLbl lbl" aria-hidden="true"><span>Kickoff</span><span>8 hours</span><span>Demos</span></div>` : ''}
-        ${(e.partners||[]).map(pt=>`<span class="evPartner"><small>${pt.role}</small><img src="${pt.logo}" alt="" width="26" height="26"><b>${pt.name}</b></span>`).join('')}
+        ${(e.partners||[]).length?'<span class="evPartners">':''}${(e.partners||[]).map(pt=>`<span class="evPartner"><small>${pt.role}</small>${pt.wordmark?`<img class="wm" src="${pt.logo}" alt="${pt.name}" height="28">`:`<img src="${pt.logo}" alt="" width="26" height="26"><b>${pt.name}</b>`}</span>`).join('')}${(e.partners||[]).length?'</span>':''}
         <span class="go">Open event <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 7h8V5h2v2h2v2h-2v2h-2V9H2z"/><path d="M8 3h2v2H8zm0 8h2v2H8z"/></svg></span>
       </div>
       <span class="glyph" aria-hidden="true">${e.glyph}</span>
