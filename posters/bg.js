@@ -216,6 +216,97 @@
     ground(b, r, gy);
   };
 
+
+  /* FRONTIER — v2 landscape: one continuous winter world, a landmark per event along a snow trail */
+  const LM = {
+    'nexverse': (b, x, g, A) => { // signal mast + dish
+      const I = hex(C.ice), F = hex(C.frost), K = hex('#24489a');
+      for (let y = 0; y < 44; y++) { const w = Math.round(5 * (1 - y / 44)); b.set(x - w, g - y, F); b.set(x + w, g - y, K); if (y % 6 === 0) line(b, x - w, g - y, x + w, g - y - 6, C.ice, .8); }
+      for (let y = -4; y <= 4; y++) for (let k = 0; k < 6 - Math.abs(y); k++) b.set(x + 6 + k, g - 30 + y, k ? I : F);
+      glow(b, x, g - 46, 14, 14, A, .55); b.set(x, g - 46, hex(C.white)); b.set(x, g - 45, hex(A));
+      for (let i = 1; i < 4; i++) for (let a = -.8; a < .8; a += .12) b.set(x + Math.cos(a - 1.57) * i * 7, g - 46 + Math.sin(a - 1.57) * i * 7, hex(A), .5 - i * .1);
+    },
+    'tech-trivia': (b, x, g, A) => { // frozen pond + glowing ? sign
+      for (let y = -4; y <= 4; y++) for (let k = -26; k <= 26; k++) if ((k / 26) ** 2 + (y / 4.5) ** 2 < 1) b.set(x + k, g + 6 + y, hex(y < -2 ? '#cfe3ff' : (k + y) % 7 === 0 ? A : '#7fa7e6'), .9);
+      const Q = ['.####.', '##..##', '....##', '...##.', '..##..', '..##..', '......', '..##..'];
+      for (let y = 0; y < 22; y++) b.set(x - 9, g - y, hex('#2a1c3a')), b.set(x - 8, g - y, hex('#3a2a52'));
+      for (let y = -1; y < 11; y++) for (let k = -1; k < 9; k++) b.set(x - 12 + k, g - 34 + y, hex(y < 0 || y > 9 || k < 0 || k > 7 ? C.frost : C.ink));
+      Q.forEach((row, y) => [...row].forEach((ch, k) => ch === '#' && b.set(x - 11 + k, g - 33 + y, hex(A))));
+      glow(b, x - 8, g - 29, 20, 16, A, .3);
+    },
+    'blockchain-workshop': (b, x, g, A) => { // stacked ice blocks, chained
+      const cube = (cx, cy) => { for (let y = 0; y < 9; y++) for (let k = 0; k < 9; k++) b.set(cx + k, cy + y, hex(y === 0 || k === 0 ? C.white : y === 8 || k === 8 ? A : (k + y) % 5 === 0 ? '#cfe3ff' : C.ice)); };
+      [[-15, 0], [-5, 0], [5, 0], [-10, -10], [0, -10], [-5, -20]].forEach(([dx, dy]) => cube(x + dx, g - 9 + dy));
+      glow(b, x, g - 18, 24, 22, A, .3);
+      for (let i = 0; i < 3; i++) { b.set(x + 16 + i * 3, g - 4 - i * 2, hex(A)); b.set(x + 17 + i * 3, g - 4 - i * 2, hex(A)); }
+    },
+    'agentic-ai-workshop': (b, x, g, A) => { // observatory + halo ring
+      for (let y = -10; y <= 0; y++) for (let k = -11; k <= 11; k++) if (Math.hypot(k, y * 1.1) < 11) b.set(x + k, g - 8 + y, (k === 2 && y < -2) ? hex('#050b1e') : k < 0 ? hex(C.frost) : hex(C.ice));
+      for (let y = -8; y < 0; y++) for (let k = -10; k <= 10; k++) b.set(x + k, g + y, hex(k < 0 ? '#b9d0f2' : '#8fb0e8'));
+      line(b, x + 2, g - 16, x + 12, g - 30, C.frost);
+      for (let a = 0; a < 6.283; a += .05) { if ((a * 20 | 0) % 3 === 0) continue; b.set(x + Math.cos(a) * 22, g - 40 + Math.sin(a) * 6, hex(A), .8); }
+      glow(b, x, g - 40, 28, 14, A, .35); [[-22, 0], [22, 0], [0, -6], [0, 6]].forEach(([dx, dy]) => { b.set(x + dx, g - 40 + dy, hex(C.white)); });
+    },
+    'treasure-hunt': (b, x, g, A) => { // snow mound, flag and an X
+      for (let y = 0; y < 12; y++) for (let k = -24; k <= 24; k++) if (Math.abs(k) < 24 * Math.sqrt(1 - (y / 12) ** 2)) b.set(x + k, g - y, hex(y > 10 ? C.white : k < 0 ? '#fff3e6' : '#c3d6f5'));
+      for (let y = 0; y < 26; y++) b.set(x + 4, g - 11 - y, hex(C.ink));
+      for (let y = 0; y < 8; y++) for (let k = 1; k < 13 - y * 1.4; k++) b.set(x + 4 + k, g - 37 + y, hex(A));
+      glow(b, x + 8, g - 32, 20, 14, A, .3);
+      for (let i = -3; i <= 3; i++) { b.set(x - 12 + i, g - 5 + i, hex('#d0453a')); b.set(x - 12 + i, g - 5 - i, hex('#d0453a')); }
+    },
+    'prompt-verse': (b, x, g, A) => { // two rival shards with a spark between
+      const shard = (x0, h, w, lean, col) => { for (let y = 0; y < h; y++) { const hw = Math.max(0, Math.round(w * (y / h))), cx = x0 + lean * (1 - y / h); for (let k = -hw; k <= hw; k++) b.set(cx + k, g - h + y, k < 0 ? hex(C.frost) : hex(col)); } };
+      shard(x - 12, 40, 6, 8, C.ice); shard(x + 12, 40, 6, -8, A); shard(x - 22, 20, 4, 3, C.ice); shard(x + 22, 20, 4, -3, A);
+      glow(b, x, g - 38, 16, 16, '#ffffff', .5); glow(b, x, g - 38, 26, 26, A, .3);
+      [[0, -6], [0, 6], [-6, 0], [6, 0], [-4, -4], [4, 4], [4, -4], [-4, 4]].forEach(([dx, dy], i) => line(b, x, g - 38, x + dx * (i < 4 ? 1.4 : 1), g - 38 + dy * (i < 4 ? 1.4 : 1), i % 2 ? A : C.white, .9));
+    },
+    'meme-a-thon': (b, x, g, A) => { // little ice stage with spotlights and a screen
+      const beam = (bx, tx, col) => { const c = hex(col); for (let y = 0; y < 50; y++) { const t = y / 50, cx = bx + (tx - bx) * t, w = 1 + 7 * t; for (let k = -w; k < w; k++) if (th((cx + k) | 0, y) < .35) b.set(cx + k, g - 10 - y, c, .55); } };
+      beam(x - 20, x - 6, A); beam(x + 20, x + 6, C.frost);
+      for (let y = 0; y < 10; y++) for (let k = -24; k <= 24; k++) b.set(x + k, g - y, hex(y === 9 ? C.white : y === 0 ? A : ((k >> 2) + y) & 1 ? '#dbe8fb' : '#cfe0f8'));
+      for (let y = 0; y < 18; y++) for (let k = -9; k <= 9; k++) b.set(x + k, g - 30 + y, hex(y === 0 || y === 17 || Math.abs(k) === 9 ? C.frost : y > 9 ? '#2a1a62' : A));
+      glow(b, x, g - 21, 22, 18, A, .3);
+    },
+  };
+  LM['_'] = (b, x, g) => { pine(b, x - 8, g, 26); pine(b, x + 8, g, 18); };
+
+  BG['frontier'] = (b) => {
+    const r = rng(808), W = b.W, H = b.H, gy = Math.round(H * .885), hz = Math.round(H * .76);
+    const EV = window.IEMDEV_EVENTS || [], n = Math.max(1, EV.length), acc = EV.length ? EV.map(e => hex(e.accent)) : [hex(C.ice)];
+    const at = f => { const t = Math.max(0, Math.min(acc.length - 1, f * acc.length - .5)), i = Math.floor(t); return mix(acc[i], acc[Math.min(i + 1, acc.length - 1)], t - i); };
+    vgrad(b, 0, gy, ['#02051a', '#030a22', '#05112e', '#08193e', '#0c2450', '#133268', '#1b4282']);
+    stars(b, r, 1300, hz * .95);
+    // aurora curtains: colour follows the event below it
+    for (let k = 0; k < 4; k++) for (let x = 0; x < W; x++) {
+      const c = at(x / W), col = k % 2 ? mix(c, hex(C.frost), .35) : c;
+      const y0 = 8 + k * 11 + Math.sin(x * .021 + k * 1.7) * 14 + Math.sin(x * .007 + k * 2.4) * 10, L = 58 * (.35 + .65 * Math.abs(Math.sin(x * .045 + k * 2.1)));
+      for (let j = 0; j < L; j++) { if (j > 2 && (x + j + k) % 2) continue; if (j > L * .55 && th(x, y0 + j | 0) > (1 - j / L) * 2) continue; b.set(x, y0 + j, col, (1 - j / L) * .42); }
+    }
+    // moon, small and high right
+    const mx = W * .9, my = H * .1, mr = 9; glow(b, mx, my, 40, 40, '#fff2c2', .25);
+    for (let y = -mr; y <= mr; y++) for (let x = -mr; x <= mr; x++) { const d = Math.hypot(x, y); if (d <= mr) b.set(mx + x, my + y, hex(d > mr - 1.2 ? '#fff6d8' : Math.hypot(x + 3, y + 1) < 2.4 || Math.hypot(x - 3, y - 4) < 1.8 ? '#f1d98a' : '#fff1bd')); }
+    // shooting star
+    for (let i = 0; i < 26; i++) b.set(W * .2 + i * 1.6, H * .14 + i * .55, hex(C.white), 1 - i / 26);
+    // far range, faint and cold
+    peaks(b, r, hz, 26, 70, [22, 30], '#1b3d7c', '#14316a', '#a9c3ec', [.55, 1]);
+    for (let i = 0; i < n; i++) glow(b, (i + .5) * W / n, hz - 4, W / n * .75, 34, EV[i] ? EV[i].accent : C.ice, .2);
+    // near hills
+    peaks(b, r, gy, 4, 18, [14, 20], '#173a7a', '#10306a', C.frost, [.6, 1]);
+    ground(b, r, gy);
+    // snow trail linking every landmark
+    const ty = x => gy + 13 + Math.sin(x * .03) * 4;
+    for (let x = 4; x < W - 4; x += 3) { b.set(x, ty(x), hex('#9fb9e6')); b.set(x + 1, ty(x), hex('#9fb9e6')); }
+    // landmarks + an accent waypoint on the trail
+    for (let i = 0; i < n; i++) { const cx = Math.round((i + .5) * W / n), e = EV[i] || {}, A = e.accent || C.ice;
+      (LM[e.slug] || LM['_'])(b, cx, gy, A);
+      const wy = Math.round(ty(cx)); for (let y = -2; y <= 2; y++) for (let k = -2; k <= 2; k++) if (Math.abs(k) + Math.abs(y) <= 2) b.set(cx + k, wy + y, hex(Math.abs(k) + Math.abs(y) === 2 ? C.ink : A));
+      if (i < n - 1) pine(b, Math.round((i + 1) * W / n), gy + 1, 10 + (i % 3) * 4);
+    }
+    pine(b, 4, gy, 30); pine(b, W - 4, gy, 30);
+    // falling snow
+    for (let i = 0; i < 260; i++) { const x = r() * W, y = r() * H, c = hex(C.white); b.set(x, y, c, .35 + r() * .5); if (r() < .15) b.set(x + 1, y, c, .4); }
+  };
+
   function draw(slug, canvas) {
     const W = canvas.width, H = canvas.height, g = canvas.getContext('2d');
     const ev = (window.IEMDEV_EVENTS || []).find(e => e.slug === slug);
