@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{NAME}} · IEMDEV · 9–10 January · IEM Salt Lake</title>
+<meta name="description" content="{{NAME}}: {{SHORT}} Part of IEMDEV by NEX Tech Club, 9–10 January at IEM Salt Lake.">
+<meta name="theme-color" content="#061233">
+<meta property="og:title" content="{{NAME}} · IEMDEV">
+<meta property="og:description" content="{{SHORT}}">
+<meta property="og:image" content="../assets/posters/{{SLUG}}.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/event.css">
+</head>
+<body data-slug="{{SLUG}}" style="--a:{{ACCENT}}">
+
+<nav class="top" id="nav" aria-label="Main">
+  <a class="brand" href="../index.html"><img src="../assets/logo-nex.png" alt="NEX Tech Club logo"><span>IEMDEV</span></a>
+  <div class="navR">
+    <a class="btn ghost" href="../index.html#events"><span>All events</span><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2h6v6H1zm8 0h6v6H9zM1 10h6v4H1zm8 0h6v4H9z"/></svg></a>
+    <button class="btn" data-ics type="button">{{ICON_CAL}}<span>Add to calendar</span></button>
+  </div>
+</nav>
+
+<header class="eh">
+  <canvas class="art" data-art="{{SLUG}}" data-w="320" data-h="180" aria-hidden="true"></canvas>
+  <div class="bigGlyph" aria-hidden="true">{{GLYPH}}</div>
+  <div class="ehIn {{ALIGN}}">
+    <div class="eyebrow lbl"><b></b>Event {{NO}} / 07 · {{KIND}}<b></b></div>
+    <h1>{{NAME}}</h1>
+    <div class="tagline">{{TAG}}</div>
+    <div class="facts">
+      <div class="fact">{{ICON_CAL}}<small>WHEN</small>9–10 January</div>
+      <div class="fact">{{ICON_CLK}}<small>DAY &amp; TIME</small>Announced soon</div>
+      <div class="fact">{{ICON_PIN}}<small>WHERE</small>IEM Salt Lake</div>
+    </div>
+    <div class="ctas">
+      {{REG}}
+      <a class="btn ghost" href="../assets/posters/{{SLUG}}.png" download>Download poster {{ARROW}}</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="s" aria-label="About {{NAME}}">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrowRow lbl rv"><b></b>[ 01 ] What it is</div>
+        <h2 class="h2 rv">{{SHORT}}</h2>
+      </div>
+      <div style="padding-top:clamp(0px,4vw,60px)">{{LONG}}</div>
+    </div>
+  </section>
+
+  <section class="{{MODCLASS}}" aria-label="Try it">
+    <div class="wrap">
+      {{MODULE}}
+    </div>
+  </section>
+
+  <section class="s" aria-label="Rules and prizes" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="panel thaw rv">{{LOCK}}<div><h3>Rules, prizes and timings</h3><p>Still frozen. Everything about {{NAME}} lands on this page first.</p></div><div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </section>
+
+  <section class="s" aria-label="Poster">
+    <div class="wrap posterRow">
+      <a class="rv" href="../assets/posters/{{SLUG}}.png" target="_blank" rel="noopener"><img src="../assets/posters/{{SLUG}}.png" width="1080" height="1350" alt="Official {{NAME}} poster" loading="lazy"></a>
+      <div>
+        <div class="eyebrowRow lbl rv"><b></b>[ 03 ] The poster</div>
+        <h2 class="h2 rv">Pin it.<br><em>Post it.</em></h2>
+        <p class="rv" style="margin-top:18px;opacity:.8;font-size:18px;line-height:1.6;max-width:30rem">The official {{NAME}} poster, sized for Instagram and X. Share it with your crew.</p>
+        <div class="ctas rv"><a class="btn accent" href="../assets/posters/{{SLUG}}.png" download>Download poster {{ARROW}}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" aria-label="More events" style="padding-top:40px">
+    <div class="wrap">
+      <div class="eyebrowRow lbl rv"><b></b>[ 04 ] More at IEMDEV</div>
+      <h2 class="h2 rv">Six more <em>events.</em></h2>
+      <div class="moreGrid">{{MORE}}</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fl"><img src="../assets/logo-nex.png" alt="NEX Tech Club"><img src="../assets/logo-iem.png" alt="IEM"><img src="../assets/logo-uem.png" alt="UEM"></div>
+    <div>IEMDEV · 9–10 January · IEM Salt Lake · Stay frosty.</div>
+  </div>
+</footer>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+<script src="../assets/events-data.js"></script>
+<script src="../assets/art.js"></script>
+<script src="../assets/event.js"></script>
+</body>
+</html>

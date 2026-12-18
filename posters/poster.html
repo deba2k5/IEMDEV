@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IEMDEV poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Silkscreen&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{--night:#061233;--ink:#0a1a44;--snow:#eef5ff;--frost:#cfe3ff;--a:#9cc6ff;
+  --step:polygon(0 12px,6px 12px,6px 6px,12px 6px,12px 0,calc(100% - 12px) 0,calc(100% - 12px) 6px,calc(100% - 6px) 6px,calc(100% - 6px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 6px) calc(100% - 12px),calc(100% - 6px) calc(100% - 6px),calc(100% - 12px) calc(100% - 6px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 6px),6px calc(100% - 6px),6px calc(100% - 12px),0 calc(100% - 12px))}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#p{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--night);color:var(--snow);font-family:Inter,sans-serif}
+.abs{position:absolute}
+.grid{inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.03) 2px,transparent 2px);background-size:60px 60px}
+.glow{inset:0;background:radial-gradient(ellipse 70% 50% at 50% 100%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%)}
+.top{left:60px;right:60px;top:50px;display:flex;justify-content:space-between;align-items:center}
+.top .dev{height:96px;width:auto}
+.top .pres{display:flex;align-items:center;gap:22px}
+.top .pres img{height:54px;width:auto}
+.top .pres img.nex{height:64px}
+.top .pres i{width:6px;height:6px;background:var(--a)}
+.frame{left:60px;width:960px;clip-path:var(--step);background:var(--a);padding:8px}
+.frame canvas{display:block;width:100%;height:100%;image-rendering:pixelated;clip-path:var(--step)}
+.eyebrow{font-family:Silkscreen;font-size:24px;letter-spacing:.18em;color:var(--a);display:flex;align-items:center;gap:16px}
+.eyebrow b{width:60px;height:4px;background:currentColor;display:inline-block}
+.name{font-family:'Pixelify Sans';font-weight:700;line-height:.86;letter-spacing:-.01em;white-space:nowrap}
+.tag{font-family:'Pixelify Sans';font-weight:600;font-size:42px;color:var(--a)}
+.blurb{font-size:28px;line-height:1.45;color:rgba(238,245,255,.82);max-width:600px}
+.glyph{font-family:'Pixelify Sans';font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:4px color-mix(in srgb,var(--a) 22%,transparent);white-space:nowrap}
+.sticker{z-index:3;padding:16px 26px;background:var(--a);color:var(--ink);font-family:'Pixelify Sans';font-weight:700;font-size:34px;clip-path:var(--step);transform:rotate(-6deg);white-space:nowrap;box-shadow:0 0 0 4px var(--night)}
+.pill{left:60px;bottom:60px;display:flex;align-items:center;gap:26px;padding:22px 32px;background:var(--snow);color:var(--ink);clip-path:var(--step);font-family:'Pixelify Sans';font-weight:600;font-size:34px}
+.pill svg{width:34px;height:34px}
+.pill .sep{width:5px;height:34px;background:rgba(10,26,68,.2)}
+.soon{left:60px;bottom:150px;font-family:Silkscreen;font-size:20px;letter-spacing:.2em;color:var(--a);display:flex;align-items:center;gap:12px}
+.soon i{width:12px;height:12px;background:var(--a)}
+.mascot{right:30px;bottom:24px;height:380px;width:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+.ground{left:0;right:0;bottom:0;height:40px;background:var(--snow)}
+.ground::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:repeating-linear-gradient(90deg,var(--snow) 0 24px,transparent 24px 36px,var(--snow) 36px 60px,transparent 60px 64px)}
+</style>
+</head>
+<body>
+<div id="p">
+  <div class="abs grid"></div><div class="abs glow"></div>
+  <div class="abs glyph" id="glyph"></div>
+  <div class="abs top"><img class="dev" src="../assets/logo-iemdev.webp" alt=""><div class="pres"><img src="../assets/logo-iem.png" alt=""><i></i><img class="nex" src="../assets/logo-nex.png" alt=""><i></i><img src="../assets/logo-uem.png" alt=""></div></div>
+  <div class="abs frame" id="frame"><canvas id="art"></canvas></div>
+  <div class="abs sticker" id="sticker"></div>
+  <div class="abs" id="copy">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="name" id="name"></div>
+    <div class="tag" id="tag"></div>
+    <div class="blurb" id="blurb"></div>
+  </div>
+  <div class="abs ground"></div>
+  <div class="abs soon"><i></i>REGISTRATION OPENS SOON</div>
+  <div class="abs pill"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1h2v2h6V1h2v2h2v12H1V3h2zm0 5v7h10V6z"/></svg>9–10 January<i class="sep"></i><svg viewBox="0 0 16 16" fill="currentColor"><path d="M6 1h4v1h2v1h1v2h1v4h-1v2h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3V9H2V5h1V3h1V2h2zm1 4v1H6v2h1v1h2V8h1V6H9V5z"/></svg>IEM Salt Lake</div>
+  <img class="abs mascot" src="../assets/mascot.webp" alt="">
+</div>
+<script src="../assets/events-data.js"></script>
+<script src="../assets/art.js"></script>
+<script>
+const slug = new URLSearchParams(location.search).get('e') || 'nexverse';
+const E = IEMDEV_EVENTS.find(e => e.slug === slug);
+document.getElementById('p').style.setProperty('--a', E.accent);
+const $ = id => document.getElementById(id);
+$('eyebrow').innerHTML = `<b></b>EVENT ${E.no} / 07 · ${E.kind.toUpperCase()}`;
+$('name').textContent = E.name; $('tag').textContent = E.tag; $('blurb').textContent = E.short; $('glyph').textContent = E.glyph;
+const variantB = ['tech-trivia', 'agentic-ai-workshop', 'prompt-verse'].includes(slug);
+const STICK = { 'nexverse':'MLH Powered · 8H', 'tech-trivia':'Buzz in!', 'blockchain-workshop':'#SHA-256', 'agentic-ai-workshop':'Plan · Act · Observe', 'treasure-hunt':'X marks the spot', 'prompt-verse':'1 v 1', 'meme-a-thon':'● REC' };
+$('sticker').textContent = STICK[slug];
+const frame = $('frame'), copy = $('copy'), glyph = $('glyph');
+copy.style.left = '60px'; copy.style.right = '60px';
+if (!variantB) {           // art on top, title below
+  Object.assign(frame.style, { top: '190px', height: '520px' });
+  copy.style.top = '745px';
+  Object.assign($('sticker').style, { right: '36px', top: '160px' });
+  Object.assign(glyph.style, { right: '-30px', top: '700px', fontSize: '520px' });
+} else {                   // title on top, art below
+  copy.style.top = '200px';
+  Object.assign($('sticker').style, { right: '36px', top: '560px' });
+  Object.assign(frame.style, { top: '590px', height: '470px' });
+  Object.assign(glyph.style, { left: '-20px', top: '170px', fontSize: '480px' });
+}
+const c = $('art'); c.width = 320; c.height = variantB ? 155 : 172; c.dataset.art = slug;
+function fit() {
+  const n = $('name'); let s = 190; n.style.fontSize = s + 'px';
+  while (n.scrollWidth > 960 && s > 60) { s -= 4; n.style.fontSize = s + 'px'; }
+  $('eyebrow').style.marginBottom = '20px'; $('tag').style.marginTop = '22px'; $('blurb').style.marginTop = '16px';
+  if (variantB) $('blurb').style.display = 'none';
+}
+Promise.all([document.fonts.ready, IEMART.ready, ...[...document.images].map(i => i.decode().catch(() => {}))]).then(() => {
+  fit(); IEMART.draw(slug, c, 2.4); window.posterReady = true;
+});
+</script>
+</body>
+</html>
