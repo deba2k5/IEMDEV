@@ -78,13 +78,18 @@ for i, e in enumerate(EVENTS):
     light, mod = MODULES[e['slug']]
     reg = (f'<a class="btn accent" href="{e["link"]}" target="_blank" rel="noopener">Register {ARROW}</a>' if e.get('link')
            else '<span class="btn soon" aria-disabled="true"><i></i>Registration opens soon</span>')
+    partners = ''.join(
+        f'<a class="partner" href="{html.escape(pt["url"])}" target="_blank" rel="noopener" aria-label="{html.escape(pt["role"])}: {html.escape(pt["name"])}">'
+        f'<small>{html.escape(pt["role"])}</small><img src="../{pt["logo"]}" alt="" width="34" height="34"><b>{html.escape(pt["name"])}</b></a>'
+        for pt in e.get('partners') or [])
+    partners = f'<div class="partners">{partners}</div>' if partners else ''
     others = [x for x in EVENTS if x['slug'] != e['slug']]
     page = TEMPLATE
     rep = {
         '{{SLUG}}': e['slug'], '{{NAME}}': html.escape(e['name']), '{{NO}}': e['no'], '{{KIND}}': html.escape(e['kind']),
         '{{TAG}}': html.escape(e['tag']), '{{ACCENT}}': e['accent'], '{{SHORT}}': html.escape(e['short']), '{{GLYPH}}': html.escape(e['glyph']),
         '{{ALIGN}}': ALIGN[e['slug']], '{{LONG}}': ''.join(f'<p class="rv">{html.escape(p)}</p>' for p in e['long']),
-        '{{MODULE}}': mod, '{{MODCLASS}}': 's light' if light else 's', '{{REG}}': reg,
+        '{{MODULE}}': mod, '{{MODCLASS}}': 's light' if light else 's', '{{REG}}': reg, '{{PARTNERS}}': partners,
         '{{MORE}}': ''.join(mini(x) for x in others),
         '{{ICON_CAL}}': ICON_CAL, '{{ICON_PIN}}': ICON_PIN, '{{ICON_CLK}}': ICON_CLK, '{{ARROW}}': ARROW, '{{LOCK}}': LOCK,
     }

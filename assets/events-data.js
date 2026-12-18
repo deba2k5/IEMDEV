@@ -3,6 +3,7 @@ window.IEMDEV_EVENTS = [
   {
     slug: 'nexverse', no: '01', name: 'NEXVERSE', kind: 'Hackathon', glyph: '8H',
     tag: '8-hour hackathon · MLH Powered', accent: '#7dffb0',
+    partners: [{ name: 'Studio1', role: 'Hackathon partner', logo: 'assets/partners/studio1.svg', url: 'https://www.studio1hq.com' }],
     short: 'Eight hours to take an idea from a blank repo to a demo people can click.',
     long: [
       'NEXVERSE is the flagship of IEMDEV: an 8-hour, MLH Powered hackathon. Pick a problem, build something that works, and show it before the clock runs out.',
